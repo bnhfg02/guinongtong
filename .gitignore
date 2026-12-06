@@ -1,0 +1,43 @@
+# ===== 依赖 =====
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# ===== 环境变量与密钥（绝不入库）=====
+.env
+.env.*
+backend/.env
+frontend/.env
+!*.env.example
+
+# ===== 构建产物 =====
+dist/
+frontend/dist/
+build/
+
+# ===== 日志 =====
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 临时文件 =====
+*.tmp
+*.bak
+
+# ---- 上传目录 ----
+# 30 个上传文件共 62MB，其中仅 2 个被数据库引用（products.cover_image / images）。
+# 只把它们纳入版本库，其余本地保留但不跟踪。逐级放行，父目录必须先放行。
+/backend/uploads/*
+!/backend/uploads/products/
+/backend/uploads/products/*
+!/backend/uploads/products/0a407157-614f-401a-ae06-c99f9dda9d85.png
+!/backend/uploads/products/78cfaca0-94b4-4a31-9cfe-2f1b519f6c45.png

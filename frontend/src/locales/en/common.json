@@ -1,0 +1,309 @@
+{
+  "app": {
+    "name": "GuiNongZhiLian",
+    "slogan": "ASEAN AI Agricultural Trade Assistant"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "orders": "My Orders",
+    "logistics": "Logistics",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "switchAccount": "Switch Account",
+    "logout": "Logout",
+    "greetingPrefix": "Hello, ",
+    "farmerRoleTag": "Farmer Portal",
+    "buyerRoleTag": "Buyer Portal"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "back": "Back",
+    "next": "Next",
+    "prev": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "export": "Export",
+    "download": "Download"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offline": "Offline",
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error"
+  },
+  "landing": {
+    "title": "Guangxi Good Products, Sold to Southeast Asia",
+    "description": "Connecting Guangxi Farmers × Vietnam · Thailand · Malaysia Buyers | Full-link Cross-border Trade Services",
+    "farmer": {
+      "title": "I am a Farmer",
+      "description": "List agricultural products, connect directly with ASEAN buyers, skip middlemen",
+      "feature1": "3-step simple product listing",
+      "feature2": "System automatically generates four-language details",
+      "feature3": "AI assistant accompanies you throughout",
+      "button": "Enter Farmer Center"
+    },
+    "buyer": {
+      "title": "I am a Buyer",
+      "description": "Procure high-quality Guangxi agricultural products, one-stop cross-border trade",
+      "feature1": "Full range of certified agricultural products",
+      "feature2": "AI intelligent supply-demand matching",
+      "feature3": "Full-link logistics traceability",
+      "button": "Enter Buyer Center"
+    },
+    "admin": {
+      "title": "Admin Backend",
+      "description": "Platform operation · Data monitoring · Audit management",
+      "feature1": "User and product management",
+      "feature2": "Qualification audit",
+      "feature3": "Full platform data dashboard",
+      "button": "Enter Admin Backend"
+    },
+    "footer": "Connecting Pingxiang Youyiguan Port · Dongxing Port | CAFTA zero-tariff policy support | Blockchain traceability certification"
+  },
+  "stats": {
+    "farmers": "Registered Farmers",
+    "buyers": "ASEAN Buyers",
+    "transaction": "Total Transaction Amount",
+    "countries": "Covered Countries",
+    "unit": "",
+    "unit_wan": "Ten Thousand Yuan",
+    "unit_ge": ""
+  },
+  "login": {
+    "title": "GuiNongZhiLian",
+    "subtitle": "GuiNongZhiLian · ASEAN",
+    "platformTitle": "Guangxi Agricultural Products",
+    "platformSubtitle": "ASEAN Cross-Border Trade",
+    "platformTitleSuffix": "Platform",
+    "platformDescription": "Connecting high-quality agricultural products from Guangxi with ASEAN buyers,\nAI-powered supply-demand matching · Blockchain traceability\nCAFTA zero-tariff policy fully covered",
+    "stats": {
+      "farmers": "Registered Farmers",
+      "buyers": "ASEAN Buyers",
+      "transactions": "Total Transactions",
+      "countries": "Countries Covered"
+    },
+    "features": {
+      "aiMatching": "🤖 AI Smart Matching",
+      "blockchain": "🔗 Blockchain Traceability",
+      "multilingual": "🌏 Four-language Support",
+      "logistics": "🚚 Logistics Tracking"
+    },
+    "ports": "🏛️ Pingxiang Friendship Pass · Dongxing Port · CAFTA Framework",
+    "welcome": "Welcome to Login",
+    "noAccount": "Don't have an account?",
+    "registerNow": "Register Now",
+    "requiredUsername": "Please enter username",
+    "requiredPassword": "Please enter password",
+    "usernamePlaceholder": "Username / Username",
+    "passwordPlaceholder": "Password / Password",
+    "loginButton": "Login",
+    "demoAccounts": "Quick Demo Accounts",
+    "loggingIn": "Logging in..."
+  },
+  "register": {
+    "joinPlatform": "Join the Platform",
+    "startCrossBorderTrade": "Start Cross-Border Trade",
+    "journey": "Journey",
+    "description": "Register as a farmer user to easily publish Guangxi characteristic agricultural products;\nor become an ASEAN buyer to directly connect with high-quality Guangxi suppliers.",
+    "farmerTitle": "Farmer End",
+    "farmerDesc": "Publish Products · Manage Orders · Income Statistics",
+    "buyerTitle": "Buyer End",
+    "buyerDesc": "Market Procurement · Supply-Demand Matching · Data Dashboard",
+    "createAccount": "Create Account",
+    "haveAccount": "Already have an account?",
+    "loginNow": "Login Now",
+    "selectRole": "Select Role",
+    "fillInfo": "Fill in Information",
+    "yourIdentity": "What is your identity?",
+    "farmerFullTitle": "Guangxi Farmer / Cooperative",
+    "farmerFullDesc": "I grow and sell Guangxi characteristic agricultural products",
+    "buyerFullTitle": "ASEAN Buyer",
+    "buyerFullDesc": "I represent companies to purchase agricultural products needed for the Southeast Asian market",
+    "farmerRole": "Farmer / Cooperative",
+    "buyerRole": "ASEAN Buyer",
+    "reselect": "Reselect",
+    "requiredUsername": "Please enter username",
+    "usernameMin": "Username must be at least 4 characters",
+    "usernamePattern": "Can only contain letters, numbers, and underscores",
+    "usernamePlaceholder": "Username (for login)",
+    "requiredNickname": "Please enter display name",
+    "farmerNamePlaceholder": "Your name / Farm name",
+    "buyerNamePlaceholder": "Buyer name / Company name",
+    "requiredCountry": "Please select country",
+    "countryPlaceholder": "Country",
+    "phonePlaceholder": "Phone number (optional)",
+    "requiredPassword": "Please enter password",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordPlaceholder": "Password (at least 6 characters)",
+    "requiredConfirm": "Please confirm password",
+    "passwordMismatch": "Two passwords do not match",
+    "confirmPlaceholder": "Confirm password",
+    "registerButton": "Register Now"
+  },
+  "farmer": {
+    "greeting": {
+      "night": "It's late, take a rest 🌙",
+      "morning": "Good morning, let's work hard today! ☀️",
+      "afternoon": "Good afternoon, smooth farming! 🌾",
+      "evening": "Good evening, well done! 🌟"
+    },
+    "buttons": {
+      "addProduct": "Add New Product",
+      "addProductSub": "3-step simple listing",
+      "orders": "My Orders",
+      "ordersSub": "in progress",
+      "certification": "Certification",
+      "certificationSub": "Upload certification materials",
+      "income": "Income Statistics",
+      "incomeSub": "View sales data",
+      "viewAll": "View All",
+      "uploadNow": "Upload Now"
+    },
+    "stats": {
+      "monthlyIncome": "Monthly Income",
+      "products": "Products Listed",
+      "productsUnit": "",
+      "orders": "Total Orders",
+      "ordersUnit": "",
+      "rating": "Buyer Rating"
+    },
+    "nav": {
+      "home": "My Homepage",
+      "productMarket": "Product Market",
+      "products": "My Products",
+      "procurement": "Procurement Market",
+      "inquiries": "Inquiry Management",
+      "chat": "Message Center",
+      "income": "Income Statistics"
+    },
+    "sections": {
+      "quickActions": "Quick Actions",
+      "myProducts": "My Products",
+      "recentOrders": "Recent Orders"
+    },
+    "messages": {
+      "noProducts": "No products published yet",
+      "noOrders": "No orders yet"
+    },
+    "assistant": {
+      "title": "GuiGanGan reminds you",
+      "message": "The Vietnamese market has strong demand for Wogan oranges. It is recommended to list more premium products with prices between ¥8.5-9.5/kg"
+    },
+    "productMarket": {
+      "title": "Agricultural Product Market",
+      "subtitle": "Real-time prices, supply & demand insights, and market trend analysis",
+      "marketOverview": "Market Overview",
+      "priceTrends": "Price Trends",
+      "hotRankings": "Hot Rankings",
+      "alerts": "Alerts",
+      "searchPlaceholder": "Search products...",
+      "allProducts": "All Products",
+      "citrusFruits": "Citrus Fruits",
+      "tropical": "Tropical",
+      "spicesHerbs": "Spices & Herbs",
+      "tea": "Tea",
+      "driedGoods": "Dried Goods",
+      "mostPopular": "Most Popular",
+      "priceLowHigh": "Price: Low to High",
+      "priceHighLow": "Price: High to Low",
+      "newest": "Recently Added",
+      "activeListings": "Active Listings",
+      "avgPrice": "Avg Price",
+      "monthlyGrowth": "Monthly Growth",
+      "quickActions": "Quick Actions",
+      "listNewProduct": "List New Product",
+      "myProducts": "My Products",
+      "viewPriceTrends": "View Price Trends",
+      "marketUpdates": "Market Updates",
+      "noProducts": "No products available in this category",
+      "viewAllProducts": "View All Products ({count})",
+      "readyToList": "Ready to list your products?",
+      "joinPlatform": "Join thousands of farmers selling on our platform. Get matched with buyers instantly!",
+      "listNow": "List New Product Now",
+      "viewDemands": "View Buyer Demands",
+      "loadingData": "Loading market data...",
+      "loadFailed": "Failed to load market data. Please check your network connection.",
+      "retry": "Retry",
+      "topPerformer": "Top Performer This Week",
+      "topPerformerDesc": "{product} leads the market with a {trend} price surge!",
+      "viewFullRanking": "View Full Ranking",
+      "important": "Important"
+    }
+  },
+  "buyer": {
+    "greeting": {
+      "welcome": "Welcome back",
+      "trader": "China-Vietnam Cross-border Trader"
+    },
+    "tags": {
+      "certified": "Certified Buyer",
+      "vip": "VIP Member",
+      "match": "Match",
+      "waiting": "Waiting for matching"
+    },
+    "stats": {
+      "monthlyPurchase": "Monthly Purchase Amount"
+    },
+    "buttons": {
+      "market": "Product Market",
+      "marketSub": "Browse certified agricultural products",
+      "procurement": "Publish Procurement",
+      "procurementSub": "AI intelligent matching",
+      "dashboard": "Data Dashboard",
+      "dashboardSub": "Market analysis",
+      "materials": "Promotional Materials",
+      "materialsSub": "Four-language AI generation",
+      "viewAll": "View All",
+      "new": "New",
+      "newProcurement": "Publish New Procurement Demand",
+      "nav": {
+        "home": "Home",
+        "demandMarket": "Demand Market",
+        "orders": "My Orders",
+        "inquiries": "My Inquiries",
+        "chat": "Message Center"
+      }
+    },
+    "sections": {
+      "hotProducts": "Hot Seasonal Products",
+      "myProcurements": "My Procurement Demands",
+      "recentOrders": "Recent Orders"
+    },
+    "messages": {
+      "noHotProducts": "No hot products yet",
+      "noProcurements": "No procurement demands yet",
+      "noOrders": "No orders yet"
+    },
+    "status": {
+      "shipping": "Shipping",
+      "processing": "Processing"
+    }
+  },
+  "chat": {
+    "title": "Messages",
+    "noMessages": "No messages",
+    "noMessageContent": "No message",
+    "selectConversation": "Select a conversation",
+    "startChatting": "Start chatting!",
+    "inputPlaceholder": "Type a message...",
+    "send": "Send",
+    "sendImage": "Send Image",
+    "read": "Read",
+    "sent": "Sent",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unread": "unread"
+  }
+}

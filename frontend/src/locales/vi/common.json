@@ -1,0 +1,308 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "products": "Thị trường sản phẩm nông nghiệp",
+    "orders": "Đơn hàng của tôi",
+    "logistics": "Theo dõi vận chuyển",
+    "dashboard": "Bảng dữ liệu",
+    "profile": "Hồ sơ",
+    "switchAccount": "Chuyển tài khoản",
+    "logout": "Đăng xuất",
+    "greetingPrefix": "Xin chào, ",
+    "farmerRoleTag": "Cổng nông dân",
+    "buyerRoleTag": "Cổng người mua"
+  },
+  "actions": {
+    "confirm": "Xác nhận",
+    "cancel": "Hủy bỏ",
+    "submit": "Gửi",
+    "save": "Lưu",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "view": "Xem",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "prev": "Trước đó",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "reset": "Đặt lại",
+    "export": "Xuất",
+    "download": "Tải xuống"
+  },
+  "status": {
+    "active": "Hoạt động",
+    "pending": "Chờ xét duyệt",
+    "approved": "Đã phê duyệt",
+    "rejected": "Bị từ chối",
+    "offline": "Ngoại tuyến",
+    "loading": "Đang tải...",
+    "success": "Thực hiện thành công",
+    "error": "Thực hiện thất bại"
+  },
+  "app": {
+    "name": "GuiNongZhiLian",
+    "slogan": "Trợ lý AI thương mại nông nghiệp ASEAN"
+  },
+  "landing": {
+    "title": "Sản phẩm tốt Quảng Tây, bán ra Đông Nam Á",
+    "description": "Kết nối nông dân Quảng Tây × Việt Nam · Thái Lan · Malaysia | Dịch vụ thương mại xuyên biên giới toàn diện",
+    "farmer": {
+      "title": "Tôi là nông dân",
+      "description": "Đăng sản phẩm nông nghiệp, kết nối trực tiếp với người mua ASEAN, bỏ qua trung gian",
+      "feature1": "Đăng sản phẩm đơn giản trong 3 bước",
+      "feature2": "Hệ thống tự động tạo chi tiết bốn ngôn ngữ",
+      "feature3": "Trợ lý AI luôn sẵn sàng",
+      "button": "Tham gia Trung tâm nông dân"
+    },
+    "buyer": {
+      "title": "Tôi là người mua",
+      "description": "Mua sắm sản phẩm nông nghiệp chất lượng từ Quảng Tây, thương mại xuyên biên giới toàn diện",
+      "feature1": "Tất cả sản phẩm nông nghiệp được chứng nhận",
+      "feature2": "Khớp cầu cung cầu với AI",
+      "feature3": "Theo dõi vận chuyển toàn diện",
+      "button": "Tham gia Trung tâm người mua"
+    },
+    "admin": {
+      "title": "Hệ thống quản lý",
+      "description": "Hoạt động nền tảng · Giám sát dữ liệu · Quản lý xét duyệt",
+      "feature1": "Quản lý người dùng và sản phẩm",
+      "feature2": "Xét duyệt chứng nhận",
+      "feature3": "Bảng dữ liệu toàn nền tảng",
+      "button": "Tham gia Hệ thống quản lý"
+    },
+    "footer": "Kết nối với Cảng Hữu nghị Pingxiang · Cảng Dongxing | Hỗ trợ chính sách thuế 0% CAFTA | Chứng nhận theo dõi blockchain"
+  },
+  "stats": {
+    "farmers": "Nông dân đã đăng ký",
+    "buyers": "Người mua từ ASEAN",
+    "transaction": "Tổng giá trị giao dịch",
+    "countries": "Quốc gia được bao phủ",
+    "unit": "người",
+    "unit_wan": "vạn Yuan",
+    "unit_ge": "quốc gia"
+  },
+  "login": {
+    "title": "GuiNongZhiLian",
+    "subtitle": "GuiNongZhiLian · ASEAN",
+    "platformTitle": "Sản phẩm nông nghiệp Quảng Tây",
+    "platformSubtitle": "Thương mại xuyên biên giới ASEAN",
+    "platformTitleSuffix": "Nền tảng",
+    "platformDescription": "Kết nối sản phẩm nông nghiệp chất lượng cao từ Quảng Tây với các nhà mua ASEAN, Khớp cầu cung cầu được hỗ trợ bởi AI · Theo dõi nguồn gốc Blockchain Chính sách miễn thuế CAFTA được bao phủ đầy đủ",
+    "stats": {
+      "farmers": "Nông dân đã đăng ký",
+      "buyers": "Người mua ASEAN",
+      "transactions": "Tổng giao dịch",
+      "countries": "Quốc gia được bao phủ"
+    },
+    "features": {
+      "aiMatching": "🤖 Khớp AI thông minh",
+      "blockchain": "🔗 Theo dõi nguồn gốc Blockchain",
+      "multilingual": "🌏 Hỗ trợ bốn ngôn ngữ",
+      "logistics": "🚚 Theo dõi logistics"
+    },
+    "ports": "🏛️ Cảng Hữu nghị Pingxiang · Cảng Dongxing · Khung CAFTA",
+    "welcome": "Chào mừng đăng nhập",
+    "noAccount": "Chưa có tài khoản?",
+    "registerNow": "Đăng ký ngay",
+    "requiredUsername": "Vui lòng nhập tên đăng nhập",
+    "requiredPassword": "Vui lòng nhập mật khẩu",
+    "usernamePlaceholder": "Tên đăng nhập / Username",
+    "passwordPlaceholder": "Mật khẩu / Password",
+    "loginButton": "Đăng nhập",
+    "demoAccounts": "Tài khoản demo nhanh",
+    "loggingIn": "Đang đăng nhập..."
+  },
+  "register": {
+    "joinPlatform": "Tham gia nền tảng",
+    "startCrossBorderTrade": "Bắt đầu thương mại xuyên biên giới",
+    "journey": "Hành trình",
+    "description": "Đăng ký làm người dùng nông dân để dễ dàng đăng sản phẩm nông nghiệp Quảng Tây; hoặc làm người mua ASEAN để kết nối trực tiếp với các nhà cung cấp chất lượng cao của Quảng Tây.",
+    "farmerTitle": "Điểm đến nông dân",
+    "farmerDesc": "Đăng sản phẩm · Quản lý đơn hàng · Thống kê thu nhập",
+    "buyerTitle": "Điểm đến người mua",
+    "buyerDesc": "Mua sắm trên thị trường · Khớp cầu cung cầu · Bảng dữ liệu",
+    "createAccount": "Tạo tài khoản",
+    "haveAccount": "Đã có tài khoản?",
+    "loginNow": "Đăng nhập ngay",
+    "selectRole": "Chọn vai trò",
+    "fillInfo": "Điền thông tin",
+    "yourIdentity": "Nhận diện của bạn là gì?",
+    "farmerFullTitle": "Nông dân Quảng Tây / Hợp tác xã",
+    "farmerFullDesc": "Tôi trồng và bán sản phẩm nông nghiệp Quảng Tây",
+    "buyerFullTitle": "Người mua ASEAN",
+    "buyerFullDesc": "Tôi đại diện cho công ty để mua sản phẩm nông nghiệp cần thiết cho thị trường Đông Nam Á",
+    "farmerRole": "Nông dân / Hợp tác xã",
+    "buyerRole": "Người mua ASEAN",
+    "reselect": "Chọn lại",
+    "requiredUsername": "Vui lòng nhập tên đăng nhập",
+    "usernameMin": "Tên đăng nhập phải có ít nhất 4 ký tự",
+    "usernamePattern": "Chỉ có thể có chữ cái, số và dấu gạch dưới",
+    "usernamePlaceholder": "Tên đăng nhập (dùng để đăng nhập)",
+    "requiredNickname": "Vui lòng nhập tên hiển thị",
+    "farmerNamePlaceholder": "Tên của bạn / Tên trang trại",
+    "buyerNamePlaceholder": "Tên người mua / Tên công ty",
+    "requiredCountry": "Vui lòng chọn quốc gia",
+    "countryPlaceholder": "Quốc gia",
+    "phonePlaceholder": "Số điện thoại (tùy chọn)",
+    "requiredPassword": "Vui lòng nhập mật khẩu",
+    "passwordMin": "Mật khẩu phải có ít nhất 6 ký tự",
+    "passwordPlaceholder": "Mật khẩu (ít nhất 6 ký tự)",
+    "requiredConfirm": "Vui lòng xác nhận mật khẩu",
+    "passwordMismatch": "Hai mật khẩu không khớp",
+    "confirmPlaceholder": "Xác nhận mật khẩu",
+    "registerButton": "Đăng ký ngay"
+  },
+  "farmer": {
+    "greeting": {
+      "night": "Đã muộn, hãy nghỉ ngơi 🌙",
+      "morning": "Chào buổi sáng, hãy làm việc chăm chỉ hôm nay! ☀️",
+      "afternoon": "Chào buổi chiều, làm việc nông trại suôn sẻ! 🌾",
+      "evening": "Chào buổi tối, đã làm tốt! 🌟"
+    },
+    "buttons": {
+      "addProduct": "Thêm sản phẩm mới",
+      "addProductSub": "3 bước đơn giản đăng sản phẩm",
+      "orders": "Đơn hàng của tôi",
+      "ordersSub": "đang xử lý",
+      "certification": "Chứng nhận",
+      "certificationSub": "Tải lên tài liệu chứng nhận",
+      "income": "Thống kê thu nhập",
+      "incomeSub": "Xem dữ liệu bán hàng",
+      "viewAll": "Xem tất cả",
+      "uploadNow": "Tải lên ngay"
+    },
+    "stats": {
+      "monthlyIncome": "Thu nhập hàng tháng",
+      "products": "Sản phẩm đã đăng",
+      "productsUnit": "cái",
+      "orders": "Tổng đơn hàng",
+      "ordersUnit": "cái",
+      "rating": "Đánh giá của người mua"
+    },
+    "nav": {
+      "home": "Trang chủ của tôi",
+      "productMarket": "Thị trường nông sản",
+      "products": "Sản phẩm nông nghiệp",
+      "procurement": "Thị trường nhu cầu mua sắm",
+      "inquiries": "Quản lý báo giá",
+      "chat": "Trung tâm tin nhắn",
+      "income": "Thống kê thu nhập"
+    },
+    "sections": {
+      "quickActions": "Hành động nhanh",
+      "myProducts": "Sản phẩm của tôi",
+      "recentOrders": "Đơn hàng gần đây"
+    },
+    "messages": {
+      "noProducts": "Chưa có sản phẩm nào được đăng",
+      "noOrders": "Chưa có đơn hàng nào"
+    },
+    "assistant": {
+      "title": "GuiGanGan nhắc nhở bạn",
+      "message": "Thị trường Việt Nam có nhu cầu cao đối với cam Wogan. Khuyến nghị đăng nhiều sản phẩm cao cấp với giá từ ¥8.5-9.5/kg"
+    },
+    "productMarket": {
+      "title": "Thị trường Sản phẩm Nông nghiệp",
+      "subtitle": "Giá thời gian thực, thông tin cung cầu và phân tích xu hướng thị trường",
+      "marketOverview": "Tổng quan Thị trường",
+      "priceTrends": "Xu hướng Giá",
+      "hotRankings": "Bảng xếp hạng Hot",
+      "alerts": "Thông báo",
+      "searchPlaceholder": "Tìm kiếm sản phẩm...",
+      "allProducts": "Tất cả Sản phẩm",
+      "citrusFruits": "Trái cây họ Cam quýt",
+      "tropical": "Trái cây Nhiệt đới",
+      "spicesHerbs": "Gia vị và Thảo mộc",
+      "tea": "Trà",
+      "driedGoods": "Hàng khô",
+      "mostPopular": "Phổ biến nhất",
+      "priceLowHigh": "Giá: Thấp đến Cao",
+      "priceHighLow": "Giá: Cao đến Thấp",
+      "newest": "Mới nhất",
+      "activeListings": "Sản phẩm đang bán",
+      "avgPrice": "Giá trung bình",
+      "monthlyGrowth": "Tăng trưởng hàng tháng",
+      "quickActions": "Thao tác nhanh",
+      "listNewProduct": "Đăng Sản phẩm Mới",
+      "myProducts": "Sản phẩm của tôi",
+      "viewPriceTrends": "Xem Xu hướng Giá",
+      "marketUpdates": "Cập nhật Thị trường",
+      "noProducts": "Không có sản phẩm trong danh mục này",
+      "viewAllProducts": "Xem Tất cả Sản phẩm ({count})",
+      "readyToList": "Sẵn sàng đăng sản phẩm của bạn?",
+      "joinPlatform": "Tham gia cùng hàng nghìn nông dân bán trên nền tảng của chúng tôi. Kết nối ngay với người mua!",
+      "listNow": "Đăng Sản phẩm Ngay",
+      "viewDemands": "Xem Nhu cầu Người mua",
+      "loadingData": "Đang tải dữ liệu thị trường...",
+      "loadFailed": "Không thể tải dữ liệu thị trường. Vui lòng kiểm tra kết nối mạng.",
+      "retry": "Thử lại",
+      "topPerformer": "Xuất sắc Tuần này",
+      "topPerformerDesc": "{product} dẫn đầu thị trường với mức tăng {trend}!",
+      "viewFullRanking": "Xem Bảng xếp hạng Đầy đủ",
+      "important": "Quan trọng"
+    }
+  },
+  "buyer": {
+    "greeting": {
+      "welcome": "Chào mừng quay trở lại",
+      "trader": "Người buôn xuyên biên giới Trung Quốc-Việt Nam"
+    },
+    "tags": {
+      "certified": "Người mua được chứng nhận",
+      "vip": "Thành viên VIP",
+      "match": "Khớp nối",
+      "waiting": "Chờ khớp nối"
+    },
+    "stats": {
+      "monthlyPurchase": "Giá trị mua hàng tháng"
+    },
+    "buttons": {
+      "market": "Thị trường sản phẩm",
+      "marketSub": "Duyệt sản phẩm nông nghiệp được chứng nhận",
+      "procurement": "Đăng mua sắm",
+      "procurementSub": "Khớp nối thông minh AI",
+      "dashboard": "Bảng dữ liệu",
+      "dashboardSub": "Phân tích thị trường",
+      "materials": "Tài liệu quảng cáo",
+      "materialsSub": "Tạo bốn ngôn ngữ với AI",
+      "viewAll": "Xem tất cả",
+      "new": "Mới",
+      "newProcurement": "Đăng yêu cầu mua mới",
+      "nav": {
+        "home": "Trang chủ",
+        "orders": "Đơn hàng của tôi",
+        "inquiries": "Báo giá của tôi",
+        "chat": "Tin nhắn"
+      }
+    },
+    "sections": {
+      "hotProducts": "Sản phẩm hot mùa này",
+      "myProcurements": "Yêu cầu mua sắm của tôi",
+      "recentOrders": "Đơn hàng gần đây"
+    },
+    "messages": {
+      "noHotProducts": "Chưa có sản phẩm hot nào",
+      "noProcurements": "Chưa có yêu cầu mua sắm nào",
+      "noOrders": "Chưa có đơn hàng nào"
+    },
+    "status": {
+      "shipping": "Đang giao hàng",
+      "processing": "Đang xử lý"
+    }
+  },
+  "chat": {
+    "title": "Tin nhắn",
+    "noMessages": "Chưa có tin nhắn",
+    "noMessageContent": "Không có tin nhắn",
+    "selectConversation": "Vui lòng chọn cuộc trò chuyện",
+    "startChatting": "Bắt đầu trò chuyện!",
+    "inputPlaceholder": "Nhập tin nhắn...",
+    "send": "Gửi",
+    "sendImage": "Gửi ảnh",
+    "read": "Đã đọc",
+    "sent": "Đã gửi",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "unread": "chưa đọc"
+  }
+}

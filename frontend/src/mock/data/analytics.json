@@ -1,0 +1,97 @@
+{
+  "overview": {
+    "farmerCount": 3248,
+    "buyerCount": 892,
+    "totalTradeAmount": 48500000,
+    "productCount": 1256,
+    "coverCountries": 8,
+    "successOrders": 15680,
+    "coverCountriesList": ["越南", "泰国", "马来西亚", "印度尼西亚", "菲律宾", "新加坡", "缅甸", "柬埔寨"]
+  },
+  "priceTrend": {
+    "product": "沃柑",
+    "unit": "元/kg",
+    "data": [
+      { "date": "2025-11-16", "price": 6.8, "isPrediction": false },
+      { "date": "2025-11-17", "price": 6.9, "isPrediction": false },
+      { "date": "2025-11-18", "price": 7.1, "isPrediction": false },
+      { "date": "2025-11-19", "price": 7.0, "isPrediction": false },
+      { "date": "2025-11-20", "price": 6.9, "isPrediction": false },
+      { "date": "2025-11-21", "price": 7.2, "isPrediction": false },
+      { "date": "2025-11-22", "price": 7.4, "isPrediction": false },
+      { "date": "2025-11-23", "price": 7.3, "isPrediction": false },
+      { "date": "2025-11-24", "price": 7.6, "isPrediction": false },
+      { "date": "2025-11-25", "price": 7.8, "isPrediction": false },
+      { "date": "2025-11-26", "price": 7.5, "isPrediction": false },
+      { "date": "2025-11-27", "price": 7.7, "isPrediction": false },
+      { "date": "2025-11-28", "price": 8.0, "isPrediction": false },
+      { "date": "2025-11-29", "price": 8.2, "isPrediction": false },
+      { "date": "2025-11-30", "price": 8.1, "isPrediction": false },
+      { "date": "2025-12-01", "price": 8.3, "isPrediction": false },
+      { "date": "2025-12-02", "price": 8.5, "isPrediction": false },
+      { "date": "2025-12-03", "price": 8.4, "isPrediction": false },
+      { "date": "2025-12-04", "price": 8.6, "isPrediction": false },
+      { "date": "2025-12-05", "price": 8.8, "isPrediction": false },
+      { "date": "2025-12-06", "price": 8.7, "isPrediction": false },
+      { "date": "2025-12-07", "price": 9.0, "isPrediction": false },
+      { "date": "2025-12-08", "price": 9.1, "isPrediction": false },
+      { "date": "2025-12-09", "price": 9.0, "isPrediction": false },
+      { "date": "2025-12-10", "price": 9.2, "isPrediction": false },
+      { "date": "2025-12-11", "price": 9.3, "isPrediction": true },
+      { "date": "2025-12-12", "price": 9.2, "isPrediction": true },
+      { "date": "2025-12-13", "price": 9.4, "isPrediction": true },
+      { "date": "2025-12-14", "price": 9.3, "isPrediction": true },
+      { "date": "2025-12-15", "price": 9.5, "isPrediction": true }
+    ]
+  },
+  "tradeFlow": [
+    { "from": "广西", "to": "越南", "value": 18500, "unit": "吨", "growth": 12.5, "mainProducts": ["沃柑", "沙田柚", "芒果"] },
+    { "from": "广西", "to": "泰国", "value": 12300, "unit": "吨", "growth": 8.3, "mainProducts": ["沙田柚", "八角", "沃柑"] },
+    { "from": "广西", "to": "马来西亚", "value": 8200, "unit": "吨", "growth": 15.2, "mainProducts": ["罗汉果", "八角", "六堡茶"] },
+    { "from": "广西", "to": "印度尼西亚", "value": 5600, "unit": "吨", "growth": 6.8, "mainProducts": ["八角", "芒果", "沃柑"] },
+    { "from": "广西", "to": "菲律宾", "value": 3100, "unit": "吨", "growth": 22.4, "mainProducts": ["沃柑", "罗汉果", "沙田柚"] },
+    { "from": "广西", "to": "新加坡", "value": 2400, "unit": "吨", "growth": 18.6, "mainProducts": ["六堡茶", "罗汉果提取物", "特级沃柑"] },
+    { "from": "广西", "to": "缅甸", "value": 1800, "unit": "吨", "growth": 3.2, "mainProducts": ["芒果", "八角", "沙田柚"] },
+    { "from": "广西", "to": "柬埔寨", "value": 900, "unit": "吨", "growth": 35.6, "mainProducts": ["沃柑", "芒果"] }
+  ],
+  "demandHeatmap": {
+    "countries": ["越南", "泰国", "马来西亚", "印尼", "菲律宾"],
+    "products": ["沃柑", "八角", "罗汉果", "芒果", "六堡茶", "沙田柚"],
+    "data": [
+      [95, 42, 38, 76, 85],
+      [60, 88, 72, 55, 48],
+      [45, 70, 95, 50, 62],
+      [72, 65, 58, 82, 70],
+      [35, 45, 90, 30, 28],
+      [88, 55, 65, 60, 72]
+    ]
+  },
+  "monthlyExport": [
+    { "month": "2025-01", "volume": 2850, "unit": "吨", "amount": 15200000, "currency": "CNY" },
+    { "month": "2025-02", "volume": 1950, "unit": "吨", "amount": 9800000, "currency": "CNY" },
+    { "month": "2025-03", "volume": 2100, "unit": "吨", "amount": 10500000, "currency": "CNY" },
+    { "month": "2025-04", "volume": 3200, "unit": "吨", "amount": 16800000, "currency": "CNY" },
+    { "month": "2025-05", "volume": 4500, "unit": "吨", "amount": 24500000, "currency": "CNY" },
+    { "month": "2025-06", "volume": 3800, "unit": "吨", "amount": 20200000, "currency": "CNY" },
+    { "month": "2025-07", "volume": 2600, "unit": "吨", "amount": 13500000, "currency": "CNY" },
+    { "month": "2025-08", "volume": 2200, "unit": "吨", "amount": 11200000, "currency": "CNY" },
+    { "month": "2025-09", "volume": 2800, "unit": "吨", "amount": 14800000, "currency": "CNY" },
+    { "month": "2025-10", "volume": 3500, "unit": "吨", "amount": 19500000, "currency": "CNY" },
+    { "month": "2025-11", "volume": 4200, "unit": "吨", "amount": 25800000, "currency": "CNY" },
+    { "month": "2025-12", "volume": 5100, "unit": "吨", "amount": 35600000, "currency": "CNY" }
+  ],
+  "categoryDistribution": [
+    { "category": "水果", "value": 52.3 },
+    { "category": "香料", "value": 22.1 },
+    { "category": "中药材", "value": 14.8 },
+    { "category": "茶叶", "value": 8.6 },
+    { "category": "其他", "value": 2.2 }
+  ],
+  "topProducts": [
+    { "name": "沃柑", "volume": 15200, "unit": "吨", "amount": 98500000, "growth": 18.5 },
+    { "name": "八角", "volume": 8600, "unit": "吨", "amount": 42300000, "growth": 5.2 },
+    { "name": "沙田柚", "volume": 6800, "unit": "吨", "amount": 35600000, "growth": 12.8 },
+    { "name": "芒果", "volume": 5200, "unit": "吨", "amount": 28900000, "growth": 8.6 },
+    { "name": "罗汉果", "volume": 2100, "unit": "吨", "amount": 22500000, "growth": 28.3 }
+  ]
+}

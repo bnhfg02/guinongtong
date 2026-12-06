@@ -1,0 +1,308 @@
+{
+  "nav": {
+    "home": "首页",
+    "products": "农产品市场",
+    "orders": "我的订单",
+    "logistics": "物流追踪",
+    "dashboard": "数据看板",
+    "profile": "个人中心",
+    "switchAccount": "切换账号",
+    "logout": "退出登录",
+    "greetingPrefix": "你好，",
+    "farmerRoleTag": "农民端",
+    "buyerRoleTag": "采购商端"
+  },
+  "actions": {
+    "confirm": "确认",
+    "cancel": "取消",
+    "submit": "提交",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "view": "查看",
+    "back": "返回",
+    "next": "下一步",
+    "prev": "上一步",
+    "search": "搜索",
+    "filter": "筛选",
+    "reset": "重置",
+    "export": "导出",
+    "download": "下载"
+  },
+  "status": {
+    "active": "正常",
+    "pending": "待审核",
+    "approved": "已通过",
+    "rejected": "已拒绝",
+    "offline": "已下架",
+    "loading": "加载中...",
+    "success": "操作成功",
+    "error": "操作失败"
+  },
+  "app": {
+    "name": "桂农智联",
+    "slogan": "东盟跨境助农小助手"
+  },
+  "landing": {
+    "title": "广西好产品，卖向东南亚",
+    "description": "连接广西农民 × 越南 · 泰国 · 马来西亚采购商 | 全链路跨境贸易服务",
+    "farmer": {
+      "title": "我是农民",
+      "description": "上架农产品，直连东盟买家，跳过中间商",
+      "feature1": "3步极简上架商品",
+      "feature2": "系统自动生成四语言详情",
+      "feature3": "AI小助手全程陪伴",
+      "button": "进入农民中心"
+    },
+    "buyer": {
+      "title": "我是采购商",
+      "description": "采购优质广西农产品，一站式跨境贸易",
+      "feature1": "全品类认证农产品",
+      "feature2": "AI智能供需撮合",
+      "feature3": "全链路物流溯源",
+      "button": "进入采购中心"
+    },
+    "admin": {
+      "title": "管理后台",
+      "description": "平台运营 · 数据监控 · 审核管理",
+      "feature1": "用户与商品管理",
+      "feature2": "资质审核",
+      "feature3": "全平台数据看板",
+      "button": "进入管理后台"
+    },
+    "footer": "对接凭祥友谊关口岸 · 东兴口岸 | CAFTA 零关税政策支持 | 区块链溯源存证"
+  },
+  "stats": {
+    "farmers": "注册农民",
+    "buyers": "东盟采购商",
+    "transaction": "累计交易额",
+    "countries": "覆盖国家",
+    "unit": "位",
+    "unit_wan": "万元",
+    "unit_ge": "个"
+  },
+  "login": {
+    "title": "桂农智联",
+    "subtitle": "GuiNongZhiLian · ASEAN",
+    "platformTitle": "广西农产品",
+    "platformSubtitle": "东盟跨境贸易",
+    "platformTitleSuffix": "平台",
+    "platformDescription": "连接广西优质农产品与东盟采购商，\nAI赋能供需撮合 · 区块链溯源存证\nCAFTA 零关税政策全面覆盖",
+    "stats": {
+      "farmers": "注册农民",
+      "buyers": "东盟采购商",
+      "transactions": "累计交易额",
+      "countries": "覆盖国家"
+    },
+    "features": {
+      "aiMatching": "🤖 AI智能撮合",
+      "blockchain": "🔗 区块链溯源",
+      "multilingual": "🌏 四语言支持",
+      "logistics": "🚚 物流追踪"
+    },
+    "ports": "🏛️ 凭祥友谊关口岸 · 东兴口岸 · CAFTA框架",
+    "welcome": "欢迎登录",
+    "noAccount": "还没有账号？",
+    "registerNow": "立即注册",
+    "requiredUsername": "请输入用户名",
+    "requiredPassword": "请输入密码",
+    "usernamePlaceholder": "用户名 / Username",
+    "passwordPlaceholder": "密码 / Password",
+    "loginButton": "登录",
+    "demoAccounts": "快速演示账号",
+    "loggingIn": "登录中…"
+  },
+  "register": {
+    "joinPlatform": "加入平台",
+    "startCrossBorderTrade": "开启跨境贸易",
+    "journey": "之旅",
+    "description": "注册成为农民用户，轻松发布广西特色农产品；\n或成为东盟采购商，直连广西优质供应商。",
+    "farmerTitle": "农民端",
+    "farmerDesc": "发布产品 · 管理订单 · 收入统计",
+    "buyerTitle": "采购商端",
+    "buyerDesc": "市场采购 · 供需撮合 · 数据看板",
+    "createAccount": "创建账号",
+    "haveAccount": "已有账号？",
+    "loginNow": "立即登录",
+    "selectRole": "选择角色",
+    "fillInfo": "填写信息",
+    "yourIdentity": "您的身份是？",
+    "farmerFullTitle": "广西农民 / 合作社",
+    "farmerFullDesc": "我种植并销售广西特色农产品",
+    "buyerFullTitle": "东盟采购商",
+    "buyerFullDesc": "我代表企业采购东南亚市场所需农产品",
+    "farmerRole": "农民 / 合作社",
+    "buyerRole": "东盟采购商",
+    "reselect": "重新选择",
+    "requiredUsername": "请输入用户名",
+    "usernameMin": "用户名至少4位",
+    "usernamePattern": "只能包含字母、数字、下划线",
+    "usernamePlaceholder": "用户名（登录用）",
+    "requiredNickname": "请输入显示名称",
+    "farmerNamePlaceholder": "您的姓名 / 农场名称",
+    "buyerNamePlaceholder": "采购商姓名 / 公司名",
+    "requiredCountry": "请选择国家",
+    "countryPlaceholder": "所在国家",
+    "phonePlaceholder": "手机号（选填）",
+    "requiredPassword": "请输入密码",
+    "passwordMin": "密码至少6位",
+    "passwordPlaceholder": "密码（至少6位）",
+    "requiredConfirm": "请确认密码",
+    "passwordMismatch": "两次密码不一致",
+    "confirmPlaceholder": "确认密码",
+    "registerButton": "立即注册"
+  },
+  "farmer": {
+    "greeting": {
+      "night": "夜深了，注意休息 🌙",
+      "morning": "早上好，今天也要加油！☀️",
+      "afternoon": "下午好，农活顺利！🌾",
+      "evening": "晚上好，辛苦了！🌟"
+    },
+    "buttons": {
+      "addProduct": "发布新产品",
+      "addProductSub": "3步极简上架",
+      "orders": "我的订单",
+      "ordersSub": "个进行中",
+      "certification": "资质管理",
+      "certificationSub": "上传认证材料",
+      "income": "收入统计",
+      "incomeSub": "查看销售数据",
+      "viewAll": "查看全部",
+      "uploadNow": "立即上架"
+    },
+    "stats": {
+      "monthlyIncome": "本月收入",
+      "products": "上架产品",
+      "productsUnit": "个",
+      "orders": "累计订单",
+      "ordersUnit": "笔",
+      "rating": "买家好评"
+    },
+    "nav": {
+      "home": "我的主页",
+      "productMarket": "农产品市场",
+      "procurement": "采购需求市场",
+      "products": "我的农产品",
+      "inquiries": "询价管理",
+      "chat": "消息中心",
+      "income": "收入统计"
+    },
+    "sections": {
+      "quickActions": "快速操作",
+      "myProducts": "我的产品",
+      "recentOrders": "最新订单"
+    },
+    "messages": {
+      "noProducts": "还没有发布产品",
+      "noOrders": "暂无订单"
+    },
+    "assistant": {
+      "title": "桂柑柑提醒你",
+      "message": "现在越南市场对沃柑需求旺盛，建议多上架特级品，价格可定在 8.5-9.5元/kg 之间"
+    },
+    "productMarket": {
+      "title": "农产品市场",
+      "subtitle": "实时价格、供需洞察与市场趋势分析",
+      "marketOverview": "市场概览",
+      "priceTrends": "价格走势",
+      "hotRankings": "热门排行",
+      "alerts": "通知提醒",
+      "searchPlaceholder": "搜索产品...",
+      "allProducts": "全部产品",
+      "citrusFruits": "柑橘类",
+      "tropical": "热带水果",
+      "spicesHerbs": "香料草本",
+      "tea": "茶叶",
+      "driedGoods": "干货",
+      "mostPopular": "最受欢迎",
+      "priceLowHigh": "价格：低到高",
+      "priceHighLow": "价格：高到低",
+      "newest": "最新发布",
+      "activeListings": "在售商品",
+      "avgPrice": "平均价格",
+      "monthlyGrowth": "月增长率",
+      "quickActions": "快速操作",
+      "listNewProduct": "发布新产品",
+      "myProducts": "我的产品",
+      "viewPriceTrends": "查看价格走势",
+      "marketUpdates": "市场动态",
+      "noProducts": "该分类暂无产品",
+      "viewAllProducts": "查看全部产品",
+      "readyToList": "准备好上架您的产品了吗？",
+      "joinPlatform": "加入数千名农户在我们的平台销售，立即与买家匹配！",
+      "listNow": "立即发布产品",
+      "viewDemands": "查看采购需求",
+      "loadingData": "正在加载市场数据...",
+      "loadFailed": "数据加载失败，请检查网络连接",
+      "retry": "重试",
+      "topPerformer": "本周最佳表现",
+      "topPerformerDesc": "{product} 领跑市场，涨幅达 {trend}！",
+      "viewFullRanking": "查看完整排行",
+      "important": "重要"
+    }
+  },
+  "buyer": {
+    "greeting": {
+      "welcome": "Welcome back",
+      "trader": "中越跨境贸易商"
+    },
+    "tags": {
+      "certified": "认证采购商",
+      "vip": "VIP会员",
+      "match": "匹配",
+      "waiting": "待撮合"
+    },
+    "stats": {
+      "monthlyPurchase": "本月采购额"
+    },
+    "buttons": {
+      "market": "产品市场",
+      "marketSub": "浏览认证农产品",
+      "procurement": "发布采购",
+      "procurementSub": "AI智能撮合",
+      "dashboard": "数据看板",
+      "dashboardSub": "市场行情分析",
+      "materials": "宣传物料",
+      "materialsSub": "四语言AI生成",
+      "viewAll": "查看全部",
+      "new": "新建",
+      "newProcurement": "发布新采购需求",
+      "nav": {
+        "home": "主页",
+        "orders": "我的订单",
+        "inquiries": "我的询价",
+        "chat": "消息中心"
+      }
+    },
+    "sections": {
+      "hotProducts": "当季热门产品",
+      "myProcurements": "我的采购需求",
+      "recentOrders": "最新订单"
+    },
+    "messages": {
+      "noHotProducts": "暂无热门产品",
+      "noProcurements": "暂无采购需求",
+      "noOrders": "暂无订单"
+    },
+    "status": {
+      "shipping": "运输中",
+      "processing": "进行中"
+    }
+  },
+  "chat": {
+    "title": "消息",
+    "noMessages": "暂无消息",
+    "noMessageContent": "无消息",
+    "selectConversation": "请选择一个聊天会话",
+    "startChatting": "开始聊天吧！",
+    "inputPlaceholder": "输入消息...",
+    "send": "发送",
+    "sendImage": "发送图片",
+    "read": "已读",
+    "sent": "已发送",
+    "today": "今天",
+    "yesterday": "昨天",
+    "unread": "条未读"
+  }
+}

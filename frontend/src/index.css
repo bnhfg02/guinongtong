@@ -1,0 +1,654 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   桂农智联 GuiNongZhiLian・ASEAN - 全局样式系统
+   版本: 2.0.0 | 兼容性优化版
+   支持浏览器: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+   移动端支持: iOS 12+, Android 5.0+
+   ═══════════════════════════════════════════════ */
+
+/* ── 自定义主题变量 ── */
+@theme {
+  /* 农民端：绿橙配色 */
+  --color-farmer-primary: #22c55e;
+  --color-farmer-secondary: #f97316;
+  --color-farmer-bg: #f0fdf4;
+
+  /* 采购商端：蓝白配色 */
+  --color-buyer-primary: #3b82f6;
+  --color-buyer-secondary: #0ea5e9;
+  --color-buyer-bg: #eff6ff;
+
+  /* 通用品牌色 */
+  --color-brand-orange: #f97316;
+  --color-brand-green: #16a34a;
+  --color-brand-gold: #d97706;
+  
+  /* 响应式断点（供JS使用） */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ═══ 自定义动画（带厂商前缀）═══ */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+/* ═══ CSS Reset 和基础样式（跨浏览器兼容）═══ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* 文本大小调整兼容性 */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  
+  /* 平滑滚动 */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  
+  /* 防止iOS文本缩放 */
+  -webkit-tap-highlight-color: transparent;
+  
+  font-size: 16px; /* 基准字体大小，用于rem计算 */
+}
+
+body {
+  font-family: 
+    -apple-system, 
+    BlinkMacSystemFont, 
+    'PingFang SC', 
+    'Hiragino Sans GB', 
+    'Microsoft YaHei', 
+    'Segoe UI', 
+    Roboto, 
+    'Helvetica Neue', 
+    Arial, 
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  
+  /* 抗锯齿渲染 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  /* 触摸设备优化 */
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  
+  /* 选择样式 */
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+/* ═══ Ant Design 全局配置（响应式）═══ */
+:root {
+  --ant-font-size: 15px;
+  --ant-font-size-sm: 13px;
+  --ant-font-size-lg: 17px;
+  
+  /* 响应式字号调整 */
+  --font-scale-mobile: 0.95;
+  --font-scale-tablet: 1.0;
+  --font-scale-desktop: 1.05;
+}
+
+.ant-layout,
+.ant-card,
+.ant-table,
+.ant-form,
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-menu {
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+}
+
+.ant-table-cell {
+  font-size: 14px;
+}
+
+.ant-menu-item,
+.ant-menu-submenu-title {
+  font-size: 14px !important;
+}
+
+/* ═══ 深色背景中的 Ant Design 样式修复 ═══ */
+.dark-input .ant-input,
+.dark-input .ant-input-password .ant-input,
+.dark-input .ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+.dark-input .ant-input::placeholder,
+.dark-input .ant-input-password .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+.dark-input .ant-input-affix-wrapper:hover,
+.dark-input .ant-input-affix-wrapper:focus-within {
+  border-color: rgba(34, 197, 94, 0.7) !important;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15) !important;
+}
+.dark-input .ant-input-password-icon,
+.dark-input .ant-input-suffix svg,
+.dark-input .ant-input-prefix svg {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+.dark-select .ant-select-selector {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+.dark-select .ant-select-arrow { 
+  color: rgba(255,255,255,0.4) !important; 
+}
+
+/* ═══ 农民端大字体主题（无障碍优化）═══ */
+.farmer-theme {
+  font-size: 16px;
+}
+.farmer-theme .ant-btn {
+  height: 48px;
+  min-height: 48px;
+  font-size: 16px;
+  border-radius: 12px;
+  padding: 8px 20px;
+}
+.farmer-theme .ant-card {
+  border-radius: 16px;
+}
+.farmer-theme .ant-input {
+  height: 48px;
+  font-size: 16px; /* 防止iOS自动缩放 */
+  border-radius: 12px;
+}
+
+/* ═══ 滚动条美化（跨浏览器）═══ */
+::-webkit-scrollbar { 
+  width: 6px; 
+  height: 6px; 
+}
+::-webkit-scrollbar-track { 
+  background: #f1f1f1; 
+  border-radius: 3px; 
+}
+::-webkit-scrollbar-thumb { 
+  background: #c1c1c1; 
+  border-radius: 3px; 
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: #a1a1a1; 
+}
+
+/* Firefox滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* IE/Edge旧版滚动条 */
+body {
+  -ms-overflow-style: scrollbar;
+}
+
+/* ═══ AI 聊天消息打字机光标 ═══ */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   响应式设计系统
+   ═══════════════════════════════════════════════ */
+
+/* 超小屏幕 (手机竖屏，< 480px) */
+@media screen and (max-width: 479px) {
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  :root {
+    --ant-font-size: 14px;
+    --ant-font-size-sm: 12px;
+    --ant-font-size-lg: 15px;
+  }
+  
+  .farmer-theme {
+    font-size: 15px;
+  }
+  
+  .farmer-theme .ant-btn {
+    height: 44px;
+    min-height: 44px;
+    font-size: 15px;
+    padding: 6px 16px;
+  }
+  
+  .farmer-theme .ant-input {
+    height: 44px;
+    font-size: 16px; /* 保持16px防止iOS缩放 */
+  }
+  
+  /* 移动端隐藏不必要元素 */
+  .desktop-only {
+    display: none !important;
+  }
+  
+  /* 移动端增大触控区域 */
+  button, 
+  [role="button"],
+  .ant-btn,
+  .ant-menu-item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* 移动端表格横向滚动 */
+  .ant-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 小屏幕手机 (480px - 767px) */
+@media screen and (min-width: 480px) and (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
+  
+  body {
+    font-size: 15px;
+  }
+  
+  :root {
+    --ant-font-size: 14px;
+    --ant-font-size-lg: 16px;
+  }
+  
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* 平板设备 (768px - 1023px) */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 15px;
+  }
+  
+  :root {
+    --ant-font-size: 15px;
+    --ant-font-size-lg: 17px;
+  }
+  
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* 小型桌面 (1024px - 1279px) */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* 标准桌面 (≥ 1280px) */
+@media screen and (min-width: 1280px) {
+  html {
+    font-size: 16px;
+  }
+  
+  :root {
+    --ant-font-size: 15px;
+    --ant-font-size-lg: 17px;
+  }
+  
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* 大屏显示 (≥ 1536px) */
+@media screen and (min-width: 1536px) {
+  html {
+    font-size: 16px;
+  }
+  
+  body {
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   触摸设备和移动端优化
+   ═══════════════════════════════════════════════ */
+
+/* 触摸设备检测 */
+@media (hover: none) and (pointer: coarse) {
+  /* 移除点击高亮 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+  }
+  
+  /* 禁用长按菜单 */
+  img, a, button, [role="button"] {
+    -webkit-touch-callout: none;
+    touch-callout: none;
+  }
+  
+  /* 优化触摸操作 */
+  input, textarea, select {
+    font-size: 16px; /* 防止iOS自动缩放 */
+  }
+  
+  /* 增大可点击区域 */
+  .clickable-area {
+    position: relative;
+  }
+  
+  .clickable-area::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+  }
+  
+  /* 触摸反馈 */
+  .touch-feedback {
+    transition: transform 0.1s ease, opacity 0.2s ease;
+  }
+  
+  .touch-feedback:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+}
+
+/* 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+  
+  /* 边框使用更细的线条 */
+  .thin-border {
+    border-width: 0.5px;
+  }
+}
+
+/* 减少动画偏好（无障碍） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print,
+  nav,
+  footer,
+  .ant-layout-sider {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* 横屏模式优化（移动设备） */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  body {
+    font-size: 13px;
+  }
+  
+  .hide-in-landscape {
+    display: none !important;
+  }
+  
+  /* 减小头部高度 */
+  header,
+  .ant-layout-header {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 12px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   浏览器特定修复
+   ═══════════════════════════════════════════════ */
+
+/* Safari/iOS 特定修复 */
+@supports (-webkit-touch-callout: none) {
+  /* iOS安全区域适配 */
+  body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  
+  /* iOS输入框聚焦时不放大 */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  
+  /* Safari圆角溢出问题 */
+  .safari-overflow-fix {
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+}
+
+/* Firefox 特定修复 */
+@supports (-moz-appearance: none) {
+  /* Firefox滚动条样式 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  }
+  
+  /* Firefox表单元素 */
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Edge 特定修复 */
+@supports (-ms-ime-align: auto) {
+  /* Edge flexbox gap 兼容性 */
+  .edge-gap-fix {
+    display: flex;
+    margin: -8px;
+  }
+  
+  .edge-gap-fix > * {
+    margin: 8px;
+  }
+}
+
+/* IE 11 检测和回退（虽然不在browserslist中，但提供基本支持） */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ie-flex-fix {
+    display: -ms-flexbox;
+    display: flex;
+  }
+  
+  .ie-grid-fix {
+    display: -ms-grid;
+    display: grid;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   工具类（Utility Classes）
+   ═══════════════════════════════════════════════ */
+
+/* 显示/隐藏控制 */
+.mobile-only { display: block; }
+.desktop-only { display: none; }
+
+/* 文本截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 2;
+  box-orient: vertical;
+}
+
+/* Flexbox 兼容性工具 */
+.flex-center {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+/* 安全区域适配 */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-left {
+  padding-left: env(safe-area-inset-left);
+}
+.safe-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* 无障碍焦点样式 */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--color-brand-green, #16a34a);
+  outline-offset: 2px;
+}
+
+/* 加载状态 */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

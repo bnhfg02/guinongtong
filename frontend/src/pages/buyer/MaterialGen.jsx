@@ -14,9 +14,9 @@ const MOCK_MATERIALS = {
 
 📦 起订量：${(p.min_order_qty || p.minOrderQty || 100)?.toLocaleString()}kg
 💰 优惠价：¥${p.price || p.priceUnit}/kg，欢迎询价
-📞 桂农智联平台一键下单，全链路溯源保障
+📞 桂农通平台一键下单，全链路溯源保障
 🌐 覆盖越南、泰国、马来西亚、印尼等东盟国家
-#广西好物 #桂农智联 #优质农产品 #跨境贸易`,
+#广西好物 #桂农通 #优质农产品 #跨境贸易`,
 
   en: (p) => `🍊【${p.name_en}】Premium Guangxi Origin
 
@@ -106,12 +106,13 @@ export default function MaterialGen() {
       const resp = await fetch('/api/ai/material-gen', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: product.id }),
+        body: JSON.stringify({ productId: product.id, targetLang: activeTab }),
       })
       if (resp.ok) {
         const json = await resp.json()
-        if (json.data?.materials) {
-          setMaterials({ _type: 'api', data: json.data.materials })
+        if (json.data?.description) {
+          const text = [json.data.slogan, json.data.description, json.data.keywords?.join?.(' · ')].filter(Boolean).join('\n')
+          setMaterials(previous => ({ _type: 'api', data: { ...previous?.data, [activeTab]: text } }))
           setGenerating(false)
           message.success('AI宣传物料生成成功！')
           return
@@ -120,11 +121,9 @@ export default function MaterialGen() {
     } catch (err) {
       // Fallback to template
     }
-    // Template fallback with slight delay for UX
-    await new Promise(r => setTimeout(r, 1500))
     setMaterials({ _type: 'template' })
     setGenerating(false)
-    message.success('宣传物料生成成功！')
+    message.info('模型结果不可用，已切换到本地模板')
   }
 
   const getMaterialText = (lang) => {
@@ -135,9 +134,9 @@ export default function MaterialGen() {
     return MOCK_MATERIALS[lang]?.(product) || ''
   }
 
-  const handleCopy = (lang) => {
+  const handleCopy = async (lang) => {
     const text = getMaterialText(lang)
-    navigator.clipboard.writeText(text).catch(() => {})
+    try {await navigator.clipboard.writeText(text)} catch {message.error('复制失败，请手动选择文案');return}
     message.success('已复制到剪贴板！')
   }
 
@@ -147,7 +146,7 @@ export default function MaterialGen() {
     <div>
       <div className="flex items-center gap-3 mb-6">
         <h2 className="text-2xl font-bold text-gray-700 m-0">🎨 AI 宣传物料生成</h2>
-        <Tag color="purple">一键生成四语言物料</Tag>
+        <Select value={activeTab} disabled={generating} onChange={setActiveTab} options={['zh','en','vi','th'].map((value,i)=>({value,label:['中文','English','Tiếng Việt','ไทย'][i]}))}/>
       </div>
 
       <Row gutter={16}>
@@ -155,6 +154,7 @@ export default function MaterialGen() {
         <Col span={8}>
           <Card title="选择产品" className="rounded-xl mb-4" style={{ borderColor: '#dbeafe' }}>
             <Select
+              disabled={generating}
               value={selectedProductId}
               onChange={val => { setSelectedProductId(val); setMaterials(null) }}
               style={{ width: '100%', marginBottom: 16 }}
@@ -215,7 +215,7 @@ export default function MaterialGen() {
                   disabled={!product}
                   style={{ background: 'linear-gradient(135deg, #7c3aed, #a855f7)', border: 'none', borderRadius: 12, height: 48, paddingLeft: 32, paddingRight: 32 }}
                 >
-                  🪄 一键生成四语言物料
+                  🪄 生成当前语言文案
                 </Button>
               </div>
             )}
@@ -253,7 +253,7 @@ export default function MaterialGen() {
 
                 <div className="relative bg-gray-50 rounded-xl p-4 mt-2">
                   <pre className="whitespace-pre-wrap text-sm text-gray-700 font-sans leading-relaxed">
-                    {getMaterialText(activeTab)}
+                    {materials.data?.[activeTab] ? '【模型生成】' : '【本地模板】'}{'\n'}{getMaterialText(activeTab)}
                   </pre>
                   <div className="flex gap-2 mt-3">
                     <Button
@@ -266,9 +266,16 @@ export default function MaterialGen() {
                     <Button
                       icon={<DownloadOutlined />}
                       style={{ borderRadius: 8 }}
-                      onClick={() => message.info('下载功能即将开放')}
+                      onClick={() => {
+                        const url=URL.createObjectURL(new Blob([getMaterialText(activeTab)],{type:'text/plain;charset=utf-8'}))
+                        const link=document.createElement('a')
+                        link.href=url
+                        link.download=product.name_zh+'-'+activeTab+'.txt'
+                        link.click()
+                        setTimeout(()=>URL.revokeObjectURL(url),1000)
+                      }}
                     >
-                      下载海报
+                      下载文案
                     </Button>
                   </div>
                 </div>
@@ -297,7 +304,7 @@ export default function MaterialGen() {
                   </div>
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/20">
                     <span className="text-white font-bold text-xl">¥{product.price || product.priceUnit}/kg</span>
-                    <span className="text-green-200 text-sm">桂农智联 · 直采优选</span>
+                    <span className="text-green-200 text-sm">桂农通 · 直采优选</span>
                   </div>
                 </div>
               </div>

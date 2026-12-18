@@ -25,6 +25,7 @@ exports.materialGen = async (req, res, next) => {
       return error(res, '请提供产品名称', 400);
     }
 
+    if (!process.env.ARK_API_KEY || !process.env.ARK_MODEL_ID) return error(res, '未配置 AI 服务', 503);
     const result = await aiService.generateMaterial(productName, targetLang, style);
     return success(res, result, '物料生成成功');
   } catch (err) {
@@ -56,6 +57,7 @@ exports.translate = async (req, res, next) => {
       return success(res, { translated: text }, '无需翻译');
     }
 
+    if (!process.env.ARK_API_KEY || !process.env.ARK_MODEL_ID) return error(res, '未配置 AI 服务', 503);
     const translated = await aiService.translate(text, fromLang, toLang);
     return success(res, { original: text, translated, fromLang, toLang }, '翻译成功');
   } catch (err) {
@@ -81,6 +83,7 @@ exports.priceSuggest = async (req, res, next) => {
       return error(res, '请提供目标市场', 400);
     }
 
+    if (!process.env.ARK_API_KEY || !process.env.ARK_MODEL_ID) return error(res, '未配置 AI 服务', 503);
     const result = await aiService.priceSuggest(
       productName,
       targetMarket,

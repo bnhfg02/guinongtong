@@ -4,6 +4,7 @@
   "description": "桂农通·东盟跨境助农小助手 - 中国大学生计算机设计大赛参赛项目",
   "private": true,
   "scripts": {
+    "test:integration": "node backend/scripts/integration.cjs",
     "smoke": "node scripts/smoke.cjs",
     "dev": "concurrently -n \"后端,前端\" -c \"bgBlue.white,bgGreen.white\" \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:frontend": "cd frontend && npm run dev",

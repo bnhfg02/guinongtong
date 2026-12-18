@@ -171,7 +171,7 @@ export default function BuyerProductDetail() {
       await createInquiry({
         product_id: product.id,
         quantity: inquiryQty || undefined,
-        unit: 'kg',
+        unit: product.unit || 'kg',
         target_price: inquiryPrice || undefined,
         message: inquiryMsg || undefined,
       })
@@ -195,7 +195,7 @@ export default function BuyerProductDetail() {
       await createOrder({
         product_id: product.id,
         quantity,
-        unit: 'kg',
+        unit: product.unit || 'kg',
         destination_country: user?.country || 'VN',
         remark: '',
       })
@@ -456,9 +456,9 @@ export default function BuyerProductDetail() {
             </div>
 
             <div className="bg-blue-50 rounded-xl p-4 mb-4">
-              <div className="text-3xl font-bold text-blue-600 mb-1">¥{price}/kg</div>
+              <div className="text-3xl font-bold text-blue-600 mb-1">¥{price}/{product.unit || 'kg'}</div>
               <div className="text-sm text-gray-500">
-                起订量：{minOrder?.toLocaleString()} kg · 库存：{stock?.toLocaleString()} kg
+                起订量：{minOrder?.toLocaleString()} {product.unit || 'kg'} · 库存：{stock?.toLocaleString()} {product.unit || 'kg'}
               </div>
               <div className="text-sm text-gray-500 mt-1">
                 产地：{product.origin || product.originDetail || '广西'}
@@ -520,13 +520,13 @@ export default function BuyerProductDetail() {
       >
         <div className="space-y-3 py-2">
           <div><strong>产品：</strong>{product.name_zh} ({product.grade || '标准'})</div>
-          <div><strong>单价：</strong>¥{price}/kg</div>
+          <div><strong>单价：</strong>¥{price}/{product.unit || 'kg'}</div>
           <div className="flex items-center gap-3">
             <strong>采购量：</strong>
             <InputNumber
               value={quantity} onChange={setQuantity}
               min={minOrder} step={100}
-              suffix="kg" style={{ width: 150 }}
+              suffix={product.unit || 'kg'} style={{ width: 150 }}
             />
           </div>
           <Divider />
@@ -547,14 +547,14 @@ export default function BuyerProductDetail() {
         okButtonProps={{ style: { background: '#16a34a', border: 'none' } }}
       >
         <div className="space-y-4 py-2">
-          <div><strong>产品：</strong>{product.name_zh}（参考价：¥{price}/kg）</div>
+          <div><strong>产品：</strong>{product.name_zh}（参考价：¥{price}/{product.unit || 'kg'}）</div>
           <div>
             <div className="text-sm text-gray-600 mb-1">期望采购量（可选）</div>
             <InputNumber
               value={inquiryQty}
               onChange={setInquiryQty}
               min={1} step={100} placeholder="输入数量"
-              suffix="kg" style={{ width: '100%' }}
+              suffix={product.unit || 'kg'} style={{ width: '100%' }}
             />
           </div>
           <div>
@@ -563,7 +563,7 @@ export default function BuyerProductDetail() {
               value={inquiryPrice}
               onChange={setInquiryPrice}
               min={0.01} step={0.1} placeholder="输入期望单价"
-              prefix="¥" suffix="/kg" style={{ width: '100%' }}
+              prefix="¥" suffix={'/' + (product.unit || 'kg')} style={{ width: '100%' }}
             />
           </div>
           <div>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 550">
+<defs>
+ <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#b6e3d5"/><stop offset="1" stop-color="#fff2bd"/></linearGradient>
+ <radialGradient id="skin" cx=".29" cy=".25" r=".8"><stop stop-color="#ffce45"/><stop offset=".6" stop-color="#ff9612"/><stop offset="1" stop-color="#e95610"/></radialGradient>
+ <pattern id="spots" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#ca500b" opacity=".27"/><circle cx="11" cy="9" r=".9" fill="white" opacity=".44"/></pattern>
+ <g id="fruit"><ellipse rx="107" ry="100" fill="url(#skin)"/><ellipse rx="107" ry="100" fill="url(#spots)"/><path d="M-65 -53Q-45 -79 -20 -74" fill="none" stroke="#ffea93" stroke-width="10" stroke-linecap="round"/><path fill="#365929" d="M-5 -92l-24 -8 23 -1 6 -15 6 15 25 5-25 4-7 8Z"/></g>
+ <g id="leaf"><path fill="#08543c" d="M0 0Q65 -100 190 -33Q123 49 0 0"/><path fill="#37855a" d="M0 0Q65 -100 190 -33Q134 -41 0 0"/><path d="M12 -4Q89 -29 155 -32" fill="none" stroke="#8db46a" stroke-width="2"/></g>
+ <clipPath id="frame"><path d="M0 550V340Q0 15 350 15H740V550Z"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<path fill="url(#sky)" d="M0 0H740V550H0Z"/>
+<circle cx="200" cy="196" r="82" fill="#fff6c2"/>
+<path fill="#94c3a6" d="M0 400Q42 159 82 229T146 273Q175 160 208 243T278 242Q318 69 389 240L740 330V550H0Z"/>
+<path fill="#518f79" d="M0 352Q91 351 125 295T174 285Q218 372 259 299T334 264Q407 371 565 253L740 380V550H0Z"/>
+<path fill="#bdd36a" d="M0 340Q281 401 740 302V550H0Z"/>
+<path fill="#6ca04c" d="M0 372Q185 329 506 431L740 550H0Z"/>
+<path fill="#317755" d="M0 465Q340 378 740 454V550H0Z"/>
+<path fill="none" stroke="#b4d26e" stroke-width="6" d="M-20 504Q237 412 540 476M-20 540Q237 439 560 502M20 576Q254 473 540 531"/>
+<path fill="#144e39" d="M209 550Q392 408 740 385V550Z"/>
+<g fill="none" stroke="#27543a" stroke-linecap="round"><path stroke-width="20" d="M760 -30Q547 144 285 147"/><path stroke-width="9" d="M568 85Q542 146 550 226M358 137L375 192M634 45L680 128"/></g>
+<use href="#leaf" transform="translate(552 97) rotate(192) scale(1.2)"/>
+<use href="#leaf" transform="translate(660 54) rotate(63)"/>
+<use href="#leaf" transform="translate(354 141) rotate(170) scale(.81)"/>
+<use href="#leaf" transform="translate(370 137) rotate(222) scale(.95)"/>
+<use href="#fruit" transform="translate(358 255) rotate(9) scale(.86)"/>
+<use href="#leaf" transform="translate(540 180) rotate(152) scale(.85)"/>
+<use href="#fruit" transform="translate(565 345) rotate(-9) scale(1.38)"/>
+<use href="#leaf" transform="translate(543 201) rotate(-14) scale(1.1)"/>
+<use href="#leaf" transform="translate(557 200) rotate(31) scale(.95)"/>
+<use href="#leaf" transform="translate(764 398) rotate(158) scale(1.36)"/>
+<use href="#leaf" transform="translate(716 434) rotate(187) scale(.95)"/>
+<path d="M131 142q10 -4 18 7q6 -12 17 -13m44 -27q9 -2 13 4q4 -8 13 -8" fill="none" stroke="#276754" stroke-width="3"/>
+</g></svg>

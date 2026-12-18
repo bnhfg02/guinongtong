@@ -1,0 +1,471 @@
+/* 桂农通 / Grove */
+:root {
+  --pine: #103e34;
+  --jade: #12664d;
+  --mist: #f3f7f4;
+  --line: #dce6df;
+  --fruit: #ff9c19;
+}
+:focus-visible {
+  outline: 3px solid #c68016;
+  outline-offset: 3px;
+}
+.grove,
+.gnt-shell {
+  font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color: var(--pine);
+}
+.grove {
+  min-height: 100svh;
+  background: #f9fbf6;
+  padding: 0 max(5vw, calc((100vw - 1380px) / 2));
+  display: flex;
+  flex-direction: column;
+}
+.grove header,
+.grove footer,
+.grove strong,
+.grove nav,
+.grove nav button {
+  display: flex;
+  align-items: center;
+}
+.grove header {
+  min-height: 90px;
+  gap: 24px;
+}
+.grove strong {
+  font-size: 25px;
+  letter-spacing: 0.05em;
+  gap: 14px;
+  margin-right: auto;
+}
+.grove strong i,
+.gnt-logo i {
+  width: 32px;
+  height: 30px;
+  border-radius: 46% 50% 52% 48%;
+  background: var(--fruit);
+  display: block;
+  position: relative;
+  box-shadow: inset -6px -4px #ef7818;
+}
+.grove strong i:before,
+.gnt-logo i:before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 13px;
+  width: 19px;
+  height: 9px;
+  border-radius: 100% 0 100% 0;
+  background: #4da356;
+}
+.grove header a {
+  padding: 10px 22px;
+  border: 1px solid #aac5b6;
+  border-radius: 30px;
+  color: var(--pine);
+  font-weight: 600;
+}
+.grove header a:hover {
+  background: #e2f0df;
+}
+.grove-scene {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: #e6f1df;
+  overflow: hidden;
+  border-radius: 30px;
+  align-items: center;
+  flex: 1;
+}
+.grove-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+  min-height: 420px;
+}
+.grove-intro {
+  padding: 8% 1% 8% 10%;
+}
+.grove-intro .grove-region {
+  font-weight: 650;
+  font-size: 15px;
+  color: #287658;
+  letter-spacing: 0.06em;
+}
+.grove h1 {
+  font-size: clamp(36px, 4.7vw, 74px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.17;
+  margin: 25px 0;
+  color: var(--pine);
+  text-wrap: balance;
+}
+.grove-intro p {
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.85;
+  max-width: 25em;
+  color: #456951;
+}
+.grove nav {
+  gap: 20px;
+  margin: 22px 0 0;
+}
+.grove button,
+.gnt-menu,
+.gnt-logo {
+  cursor: pointer;
+}
+.grove nav button {
+  flex: 1;
+  text-align: left;
+  gap: 20px;
+  padding: 26px 4%;
+  background: var(--pine);
+  border-radius: 20px;
+  color: white;
+  transition: background 0.2s;
+}
+.grove nav button + button {
+  background: #ffcd65;
+  color: #392c0e;
+}
+.grove nav button:hover {
+  background: #16634b;
+}
+.grove nav button + button:hover {
+  background: #ffc044;
+}
+.grove nav b,
+.grove nav small {
+  display: block;
+}
+.grove nav b {
+  font-size: 22px;
+  line-height: 1.45;
+}
+.grove nav small {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+.grove nav .anticon {
+  font-size: 32px;
+}
+.grove nav .anticon:last-child {
+  margin-left: auto;
+  font-size: 23px;
+}
+.grove footer {
+  padding: 24px 0 28px;
+  gap: 20px;
+  color: #577969;
+  font-size: 13px;
+}
+.grove footer button {
+  border-bottom: 1px solid;
+}
+.gnt-shell.ant-layout {
+  background: var(--mist);
+  min-height: 100svh;
+}
+.gnt-shell .ant-layout-sider {
+  background: var(--pine) !important;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow-y: auto;
+}
+.gnt-shell .ant-layout-sider-children > div:first-child {
+  padding: 26px 24px;
+  gap: 15px;
+  border-color: #ffffff25;
+}
+.gnt-shell .ant-layout-sider-children > div:first-child .text-xs {
+  color: #b1cec3;
+}
+.gnt-shell .ant-menu-dark .ant-menu-item {
+  width: calc(100% - 24px);
+  margin: 5px 12px;
+  color: #d4e8df;
+  height: 44px;
+  line-height: 44px;
+}
+.gnt-shell .ant-menu-dark .ant-menu-item-selected {
+  background: #d6efba;
+  color: #123d2a;
+  font-weight: 650;
+}
+.gnt-shell .ant-layout-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-inline: 26px !important;
+  border-color: var(--line) !important;
+}
+.gnt-shell .ant-layout-header > div:last-child {
+  margin-left: auto;
+}
+.gnt-menu {
+  display: grid;
+  place-items: center;
+  background: #edf4ef;
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+  font-size: 20px;
+  border-radius: 9px;
+  flex: none;
+}
+.gnt-shade {
+  display: none;
+}
+.gnt-shell .ant-layout-content {
+  background: var(--mist) !important;
+  padding: 28px clamp(16px, 2.4vw, 42px) 84px !important;
+  min-width: 0;
+}
+.gnt-shell .ant-layout-content > div {
+  max-width: 1530px;
+  margin-inline: auto;
+  min-width: 0;
+}
+.gnt-shell .ant-table-wrapper,
+.gnt-shell .ant-table-content {
+  overflow-x: auto;
+}
+.gnt-shell .ant-table-cell {
+  min-width: 84px;
+  word-break: normal;
+}
+.gnt-shell .ant-card {
+  border-color: var(--line) !important;
+}
+.gnt-shell h2 {
+  letter-spacing: -0.02em;
+  color: var(--pine);
+  font-weight: 700;
+  font-size: 25px;
+}
+.gnt-shell .ant-avatar {
+  background: var(--jade) !important;
+}
+.gnt-notice {
+  margin-bottom: 18px;
+  color: #79530d;
+  background: #fff3d5;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.gnt-editor {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 20px;
+}
+.gnt-editor h2 {
+  margin: 10px 0 25px;
+}
+.gnt-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.gnt-editor .ant-input-number {
+  width: 100%;
+}
+.gnt-editor .ant-form-item {
+  margin-bottom: 18px;
+}
+.gnt-market > .ant-card {
+  margin: 16px 0 22px;
+  border-radius: 16px;
+}
+.gnt-market > .ant-card .ant-card-body {
+  padding: 16px;
+}
+.gnt-market .ant-row {
+  row-gap: 12px;
+}
+.gnt-market .ant-card-hoverable {
+  overflow: hidden;
+  border-radius: 16px;
+}
+.gnt-market .ant-card-hoverable .text-gray-400 {
+  color: #5a716b;
+}
+.gnt-market .ant-card-hoverable .text-blue-600 {
+  color: var(--jade);
+}
+.gnt-market .ant-card-hoverable .font-bold.truncate {
+  font-size: 17px;
+}
+.gnt-market .ant-card-hoverable .ant-card-body > div:nth-child(3) {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+@media (max-width: 991px) {
+  .gnt-shell .ant-layout-sider {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 901;
+  }
+  .gnt-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0f302b66;
+    z-index: 900;
+  }
+  .gnt-shell .ant-layout-header {
+    padding-inline: 14px !important;
+    gap: 8px;
+  }
+  .gnt-shell .ant-layout-header > div:first-of-type > span,
+  .gnt-shell .ant-layout-header > div:last-child > div.text-sm {
+    display: none;
+  }
+  .gnt-shell .ant-layout-header > div {
+    gap: 8px;
+  }
+  .gnt-shell .ant-layout-header .ant-select {
+    max-width: 106px;
+  }
+  .gnt-shell .ant-layout-header .rounded-full {
+    font-size: 12px;
+    white-space: nowrap;
+    padding-inline: 7px;
+  }
+  .gnt-shell .ant-layout-content {
+    overflow-x: auto;
+  }
+  .gnt-shell .ant-layout-content .ant-table {
+    min-width: 730px;
+  }
+  .gnt-shell .ant-layout-content .ant-card-body {
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .gnt-shell .ant-layout-content .ant-row {
+    row-gap: 12px;
+  }
+  .gnt-shell .ant-layout-content .ant-col {
+    min-width: 0;
+  }
+  .gnt-shell .ant-layout-content [style*='grid-template-columns: 2fr 1fr'] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 740px) {
+  .grove {
+    padding: 0 16px;
+  }
+  .grove header {
+    min-height: 72px;
+    gap: 4px;
+  }
+  .grove strong {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .grove header a {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .grove-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 22px;
+  }
+  .grove-intro {
+    padding: 25px 24px 16px;
+  }
+  .grove h1 {
+    font-size: clamp(32px, 8.9vw, 50px);
+    margin: 12px 0;
+  }
+  .grove-intro .grove-region {
+    font-size: 12px;
+  }
+  .grove-intro p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .grove-scene img {
+    height: 54vw;
+    min-height: 160px;
+    object-position: 50% 40%;
+    margin-top: auto;
+  }
+  .grove nav {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .grove nav button {
+    width: 100%;
+    padding: 15px 22px;
+    gap: 15px;
+    border-radius: 16px;
+  }
+  .grove nav b {
+    font-size: 18px;
+  }
+  .grove nav small {
+    font-size: 13px;
+  }
+  .grove footer {
+    padding-bottom: 80px;
+  }
+  .gnt-fields {
+    grid-template-columns: 1fr;
+  }
+  .gnt-shell h2 {
+    font-size: 20px;
+  }
+  .gnt-shell
+    .ant-layout-content
+    .ant-row
+    > .ant-col:is(
+      .ant-col-4,
+      .ant-col-5,
+      .ant-col-6,
+      .ant-col-7,
+      .ant-col-8,
+      .ant-col-9,
+      .ant-col-10,
+      .ant-col-12,
+      .ant-col-14,
+      .ant-col-15,
+      .ant-col-16,
+      .ant-col-18,
+      .ant-col-20
+    ) {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .gnt-shell .ant-layout-content .ant-card-body {
+    padding: 14px;
+  }
+  .gnt-shell .ant-layout-content .grid-cols-4,
+  .gnt-shell .ant-layout-content .grid-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gnt-shell .ant-layout-content .ant-card-head-title {
+    white-space: normal;
+  }
+  .gnt-shell .ant-layout-content .ant-card-head {
+    padding: 12px;
+  }
+  .gnt-shell .ant-layout-content div[style*='max-width: 1280px'] {
+    padding-inline: 0 !important;
+  }
+}

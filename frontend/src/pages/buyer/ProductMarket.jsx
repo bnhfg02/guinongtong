@@ -76,10 +76,10 @@ function ProductCard({ product, language = 'zh', onClick }) {
 
   return (
     <Card
-      hoverable
+      hoverable tabIndex={0} role="link" onKeyDown={e=>{if(e.key==='Enter')onClick()}}
       onClick={onClick}
       cover={
-        <div className="relative">
+        <div className="relative bg-emerald-50">
           {(() => {
             const validUrl = getValidCoverImage(product)
             if (validUrl) {
@@ -118,13 +118,13 @@ function ProductCard({ product, language = 'zh', onClick }) {
         </div>
       }
       className="rounded-xl overflow-hidden"
-      bodyStyle={{ padding: 12 }}
+      styles={{body:{padding:16}}}
     >
       <div className="font-bold text-gray-800 truncate">{getName()}</div>
       <div className="text-xs text-gray-400 mt-1">{product.origin || product.originDetail}</div>
       <div className="flex items-center justify-between mt-2">
         <span className="text-blue-600 font-bold text-lg">
-          ¥{product.price || product.priceUnit}/kg
+          ¥{product.price || product.priceUnit}/{product.unit || 'kg'}
         </span>
         <span className="text-gray-400 text-xs">
           起订 {(product.min_order_qty || product.minOrderQty || 1)?.toLocaleString()}{product.unit || 'kg'}
@@ -198,11 +198,11 @@ export default function ProductMarket() {
   if (sortBy === 'popular') filtered = [...filtered].sort((a, b) => (b.view_count || b.viewCount || 0) - (a.view_count || a.viewCount || 0))
 
   return (
-    <div>
+    <div className="gnt-market">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-700 m-0">{title}</h2>
         <div className="flex gap-2">
-          <Switch
+          <Switch style={{alignSelf:"center",height:22}}
             checked={certOnly}
             onChange={setCertOnly}
             checkedChildren="仅认证"
@@ -214,7 +214,7 @@ export default function ProductMarket() {
 
       <Card className="rounded-xl mb-4" style={{ borderColor: '#dbeafe' }}>
         <Row gutter={16} align="middle">
-          <Col span={8}>
+          <Col xs={24} md={10}>
             <Input
               placeholder={language === 'vi' ? 'Tìm kiếm sản phẩm...' : '搜索产品...'}
               prefix={<SearchOutlined />}
@@ -224,14 +224,14 @@ export default function ProductMarket() {
               size="large"
             />
           </Col>
-          <Col span={5}>
+          <Col xs={12} md={5}>
             <Select value={category} onChange={setCategory} style={{ width: '100%' }} size="large"
               options={[
                 { value: 'all', label: '全部品类' },
                 ...categories.map(value => ({ value, label: labels[value] || value })),
               ]} />
           </Col>
-          <Col span={5}>
+          <Col xs={12} md={5}>
             <Select value={sortBy} onChange={setSortBy} style={{ width: '100%' }} size="large"
               options={[
                 { value: 'default', label: '默认排序' },
@@ -240,14 +240,13 @@ export default function ProductMarket() {
                 { value: 'popular', label: '最受欢迎' },
               ]} />
           </Col>
-          <Col span={6} className="text-right">
+          <Col xs={24} md={4} className="text-right">
             <Button
-              type="primary"
+              onClick={()=>{setSearch('');setCategory('all');setSortBy('default');setCertOnly(false)}}
               size="large"
-              icon={<SearchOutlined />}
-              style={{ background: '#1d4ed8', border: 'none', borderRadius: 8 }}
+              block
             >
-              搜索
+              重置筛选
             </Button>
           </Col>
         </Row>
@@ -258,7 +257,7 @@ export default function ProductMarket() {
       ) : (
         <Row gutter={[16, 16]}>
           {filtered.map(product => (
-            <Col span={6} key={product.id}>
+            <Col xs={24} sm={12} lg={8} xxl={6} key={product.id}>
               <ProductCard
                 product={product}
                 language={language}

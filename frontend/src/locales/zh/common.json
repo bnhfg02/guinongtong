@@ -40,7 +40,7 @@
     "error": "操作失败"
   },
   "app": {
-    "name": "桂农智联",
+    "name": "桂农通",
     "slogan": "东盟跨境助农小助手"
   },
   "landing": {
@@ -82,8 +82,8 @@
     "unit_ge": "个"
   },
   "login": {
-    "title": "桂农智联",
-    "subtitle": "GuiNongZhiLian · ASEAN",
+    "title": "桂农通",
+    "subtitle": "GuiNongTong · ASEAN",
     "platformTitle": "广西农产品",
     "platformSubtitle": "东盟跨境贸易",
     "platformTitleSuffix": "平台",

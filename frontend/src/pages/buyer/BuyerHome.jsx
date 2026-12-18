@@ -59,14 +59,14 @@ export default function BuyerHome() {
             <h2 className="text-3xl font-bold mb-1">{user?.nickname || 'Nguyen Van An'}</h2>
             <p className="text-blue-200">{user?.country || '越南'} · {t('buyer.greeting.trader', '中越跨境贸易商')}</p>
             <div className="flex gap-2 mt-3">
-              <Tag color="gold">{t('buyer.tags.certified', '认证采购商')}</Tag>
-              <Tag color="cyan">{t('buyer.tags.vip', 'VIP会员')}</Tag>
+              <Tag color="gold">采购商</Tag>
+
             </div>
           </div>
           <div className="text-right">
             <div className="text-4xl mb-2">🛒</div>
-            <div className="text-blue-200 text-sm">{t('buyer.stats.monthlyPurchase', '本月采购额')}</div>
-            <div className="text-white text-2xl font-bold">¥128,500</div>
+            <div className="text-blue-200 text-sm">最近订单（最多 3 笔）</div>
+            <div className="text-white text-2xl font-bold">{myOrders.length}</div>
           </div>
         </div>
       </div>

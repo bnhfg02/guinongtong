@@ -1098,7 +1098,7 @@ export default function Login() {
             marginBottom: 16, animation: 'logoFloat 3s ease-in-out infinite',
           }}>🍊</div>
           <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: '#ffffff', letterSpacing: 1, textShadow: '0 2px 8px rgba(0,0,0,0.2)', lineHeight: 1.2 }}>
-            桂农智联 GuiNongZhiLian
+            桂农通 GuiNongTong
           </h1>
           <div style={{ marginTop: 6, fontSize: 14, fontWeight: 500, color: '#86efac', letterSpacing: 2, textTransform: 'uppercase' }}>
             ASEAN AI Agricultural Trade Assistant
@@ -1139,7 +1139,7 @@ export default function Login() {
 
             {/* ── 登录方式Tab切换 ── */}
             <Tabs activeKey={loginMethod} onChange={setLoginMethod}
-              items={tabItems}
+              items={tabItems.filter(item => item.key === 'password')}
               centered
               size="middle"
               style={{ marginBottom: 20 }}

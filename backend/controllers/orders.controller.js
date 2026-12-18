@@ -1,7 +1,7 @@
 'use strict';
 
 const { v4: uuidv4 } = require('uuid');
-const { query } = require('../config/database');
+const { query, pool } = require('../config/database');
 const { success, error, page } = require('../utils/response');
 
 /**
@@ -84,7 +84,15 @@ exports.getList = async (req, res, next) => {
  * 创建订单
  */
 exports.create = async (req, res, next) => {
+  let conn;
   try {
+    conn = await pool.getConnection();
+    await conn.beginTransaction();
+    const reject = async (msg, code) => {
+      await conn.rollback();
+      return error(res, msg, code);
+    };
+    const query = async (sql, params) => (await conn.query(sql, params))[0];
     const {
       product_id,
       quantity,
@@ -95,20 +103,23 @@ exports.create = async (req, res, next) => {
       remark,
     } = req.body;
 
-    if (!product_id) return error(res, '请选择商品', 400);
-    if (!quantity || isNaN(quantity) || quantity <= 0) return error(res, '请填写有效的采购数量', 400);
-    if (!destination_country) return error(res, '请填写目的地国家', 400);
+    if (req.user.role !== 'buyer') return await reject('仅采购商可下单', 403);
+    if (!product_id) return await reject('请选择商品', 400);
+    if (!/^\d+(\.\d{1,2})?$/.test(String(quantity)) || Number(quantity) <= 0) return await reject('请填写有效的采购数量', 400);
+    if (!destination_country) return await reject('请填写目的地国家', 400);
 
     // 查询商品信息
     const products = await query(
-      "SELECT id, farmer_id, name_zh, price, stock, status FROM products WHERE id = ? AND status = 'active'",
+      "SELECT id, farmer_id, name_zh, price, stock, min_order_qty, unit, status FROM products WHERE id = ? AND status = 'active' FOR UPDATE",
       [product_id]
     );
-    if (products.length === 0) return error(res, '商品不存在或已下架', 404);
+    if (products.length === 0) return await reject('商品不存在或已下架', 404);
 
     const product = products[0];
+    if (Number(quantity) < Number(product.min_order_qty)) return await reject('低于最小起订量', 400);
+    if (unit !== product.unit) return await reject('计量单位与商品不符', 400);
     if (product.stock < parseFloat(quantity)) {
-      return error(res, `库存不足，当前库存：${product.stock} ${unit}`, 400);
+      return await reject(`库存不足，当前库存：${product.stock} ${unit}`, 400);
     }
 
     const orderId = uuidv4();
@@ -141,9 +152,13 @@ exports.create = async (req, res, next) => {
       [orderId]
     );
 
+    await conn.commit();
     return success(res, newOrder[0], '订单创建成功', 201);
   } catch (err) {
+    if (conn) await conn.rollback().catch(() => {});
     next(err);
+  } finally {
+    conn?.release();
   }
 };
 
@@ -210,7 +225,15 @@ exports.getDetail = async (req, res, next) => {
  * 更新订单状态
  */
 exports.updateStatus = async (req, res, next) => {
+  let conn;
   try {
+    conn = await pool.getConnection();
+    await conn.beginTransaction();
+    const reject = async (msg, code) => {
+      await conn.rollback();
+      return error(res, msg, code);
+    };
+    const query = async (sql, params) => (await conn.query(sql, params))[0];
     const { id } = req.params;
     const { status, remark } = req.body;
     const userId = req.user.id;
@@ -218,17 +241,17 @@ exports.updateStatus = async (req, res, next) => {
 
     const validStatuses = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'completed', 'cancelled'];
     if (!status || !validStatuses.includes(status)) {
-      return error(res, `状态不合法，可选：${validStatuses.join('/')}`, 400);
+      return await reject(`状态不合法，可选：${validStatuses.join('/')}`, 400);
     }
 
-    const rows = await query('SELECT id, buyer_id, farmer_id, status FROM orders WHERE id = ?', [id]);
-    if (rows.length === 0) return error(res, '订单不存在', 404);
+    const rows = await query('SELECT id, buyer_id, farmer_id, product_id, quantity, status FROM orders WHERE id = ? FOR UPDATE', [id]);
+    if (rows.length === 0) return await reject('订单不存在', 404);
 
     const order = rows[0];
 
     // 权限检查
     if (userRole !== 'admin' && order.buyer_id !== userId && order.farmer_id !== userId) {
-      return error(res, '无权操作此订单', 403);
+      return await reject('无权操作此订单', 403);
     }
 
     // 状态流转规则
@@ -243,7 +266,14 @@ exports.updateStatus = async (req, res, next) => {
     };
 
     if (!allowedTransitions[order.status]?.includes(status)) {
-      return error(res, `当前状态 [${order.status}] 不能转换为 [${status}]`, 400);
+      return await reject(`当前状态 [${order.status}] 不能转换为 [${status}]`, 400);
+    }
+
+    if (status === 'cancelled') {
+      await query('UPDATE products SET stock = stock + ? WHERE id = ?', [order.quantity, order.product_id]);
+    } else {
+      const actor = ['delivered', 'completed'].includes(status) ? 'buyer' : 'farmer';
+      if (userRole !== actor && userRole !== 'admin') return await reject('当前角色不能执行此操作', 403);
     }
 
     const updates = ['status = ?', 'updated_at = NOW()'];
@@ -258,8 +288,12 @@ exports.updateStatus = async (req, res, next) => {
     await query(`UPDATE orders SET ${updates.join(', ')} WHERE id = ?`, params);
 
     const updated = await query('SELECT * FROM orders WHERE id = ?', [id]);
+    await conn.commit();
     return success(res, updated[0], `订单状态已更新为：${status}`);
   } catch (err) {
+    if (conn) await conn.rollback().catch(() => {});
     next(err);
+  } finally {
+    conn?.release();
   }
 };

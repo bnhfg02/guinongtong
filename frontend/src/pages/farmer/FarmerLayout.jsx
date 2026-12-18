@@ -107,8 +107,12 @@ export default function FarmerLayout() {
   })()
 
   return (
-    <Layout className="min-h-screen">
+    <Layout className="min-h-screen gnt-shell">
+      {!collapsed && <button className="gnt-shade" aria-label="关闭导航" onClick={()=>setCollapsed(true)}/>}
       <Sider
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
         collapsible
         collapsed={collapsed}
         onCollapse={setCollapsed}
@@ -116,10 +120,10 @@ export default function FarmerLayout() {
         style={{ background: 'linear-gradient(180deg, #166534 0%, #14532d 100%)' }}
       >
         <div className="flex items-center gap-2 px-4 py-5 border-b border-green-700">
-          <div className="text-3xl">🍊</div>
+          <button className="gnt-logo" aria-label="返回首页" onClick={()=>navigate('/')}><i/></button>
           {!collapsed && (
             <div>
-              <div className="text-white font-bold text-base leading-tight">桂农智联</div>
+              <div className="text-white font-bold text-base leading-tight">桂农通</div>
               <div className="text-green-300 text-xs">助农小助手</div>
             </div>
           )}
@@ -129,7 +133,7 @@ export default function FarmerLayout() {
           mode="inline"
           selectedKeys={[selectedKey]}
           items={menuItems}
-          onClick={({ key }) => navigate(key)}
+          onClick={({ key }) => { navigate(key); if(window.innerWidth<992)setCollapsed(true) }}
           style={{ background: 'transparent', border: 'none', marginTop: 8, fontSize: 14 }}
           theme="dark"
         />
@@ -140,6 +144,7 @@ export default function FarmerLayout() {
           className="flex items-center justify-between px-6"
           style={{ background: '#fff', borderBottom: '1px solid #e8f5e9', height: 64, lineHeight: '64px' }}
         >
+          <button className="gnt-menu" aria-label="切换导航" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button>
           <div className="flex items-center gap-3">
             <div className="px-3 py-1 rounded-full text-sm font-semibold text-green-700 bg-green-50 border border-green-200">
               🌾 {t('nav.farmerRoleTag', '农民端')}
@@ -195,6 +200,7 @@ export default function FarmerLayout() {
         </Header>
 
         <Content style={{ background: '#f0fdf4', minHeight: 'calc(100vh - 64px)', padding: 24 }}>
+          {location.pathname === '/farmer/income' && <p className="gnt-notice">收入趋势为演示数据，不代表真实结算。</p>}
           <Outlet />
         </Content>
       </Layout>

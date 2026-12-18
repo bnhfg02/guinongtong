@@ -25,7 +25,7 @@ const storage = multer.diskStorage({
     // 使用原始文件扩展名
     const ext = require('path').extname(file.originalname).toLowerCase();
     // 临时文件名（控制器中会重命名）
-    cb(null, `temp_${Date.now()}${ext}`);
+    cb(null, `temp_${require('node:crypto').randomUUID()}${ext}`);
   }
 });
 

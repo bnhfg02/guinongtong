@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Card, Table, Tag, Button, Space, Spin, message } from 'antd'
 import { TruckOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
-import { getOrders } from '@/api/orders'
+import { getOrders, updateOrderStatus } from '@/api/orders'
 import useAuthStore from '@/store/useAuthStore'
 
 export default function BuyerOrders() {
@@ -38,6 +38,17 @@ export default function BuyerOrders() {
     fetchOrders()
   }, [isLoggedIn, token])
 
+  const [pending,setPending] = useState(null)
+  const advance = async (row,status) => {
+    setPending(row.id)
+    try {
+      const result = await updateOrderStatus(row.id,status)
+      setOrders(list => list.map(o=>o.id===row.id ? {...o,status:result.data.status} : o))
+      message.success('订单状态已更新')
+    } catch(e) {message.error(e.message || '更新失败，请刷新重试')}
+    finally {setPending(null)}
+  }
+  const actions = {shipped:['delivered','确认收货'],delivered:['completed','完成订单']}
   const columns = [
     {
       title: '订单号',
@@ -52,7 +63,7 @@ export default function BuyerOrders() {
     {
       title: '数量',
       dataIndex: 'quantity',
-      render: (v, r) => `${(v ?? r.quantityKg)?.toLocaleString()} kg`
+      render: (v, r) => `${(v ?? r.quantityKg)?.toLocaleString()} ${r.unit}`
     },
     {
       title: '金额',
@@ -69,7 +80,8 @@ export default function BuyerOrders() {
       render: v => {
         const map = {
           pending: { label: '待确认', color: 'orange' },
-          pending_confirm: { label: '待确认', color: 'orange' },
+          processing: { label: '备货中', color: 'blue' },
+  pending_confirm: { label: '待确认', color: 'orange' },
           confirmed: { label: '已确认', color: 'blue' },
           shipped: { label: '运输中', color: 'processing' },
           customs: { label: '清关中', color: 'purple' },
@@ -89,7 +101,9 @@ export default function BuyerOrders() {
     {
       title: '操作',
       render: (_, r) => (
-        <Space>
+        <Space wrap>
+          {actions[r.status] && <Button type="primary" size="small" loading={pending===r.id} onClick={()=>advance(r,actions[r.status][0])}>{actions[r.status][1]}</Button>}
+          {['pending','confirmed'].includes(r.status) && <Button size="small" disabled={pending===r.id} onClick={()=>{if(window.confirm('取消这笔订单并退回库存？')) advance(r,'cancelled')}}>取消</Button>}
           <Button size="small" icon={<TruckOutlined />} onClick={() => navigate(`/buyer/orders/${r.id}/logistics`)}>
             物流
           </Button>

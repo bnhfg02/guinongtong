@@ -11,7 +11,7 @@ export default function AdminSettings() {
   const handleSave = async () => {
     setSaving(true)
     await new Promise(r => setTimeout(r, 800))
-    message.success('设置已保存')
+    message.info('当前为设置预览，未写入服务器')
     setSaving(false)
   }
 
@@ -54,7 +54,7 @@ export default function AdminSettings() {
               </Form.Item>
               <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={handleSave}
                 style={{ background: '#7c3aed', border: 'none' }}>
-                保存设置
+                预览设置
               </Button>
             </Form>
           </Card>
@@ -96,7 +96,7 @@ export default function AdminSettings() {
               </Form.Item>
               <Button type="primary" loading={saving} onClick={handleSave}
                 style={{ background: '#7c3aed', border: 'none' }}>
-                保存 API 配置
+                预览 API 配置
               </Button>
             </Form>
           </Card>

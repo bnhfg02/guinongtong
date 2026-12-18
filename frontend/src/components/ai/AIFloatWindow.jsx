@@ -18,13 +18,14 @@ export default function AIFloatWindow() {
     <Draggable
       nodeRef={nodeRef}
       bounds="body"
+      key={String(isOpen)}
       handle=".ai-drag-handle"
-      defaultPosition={{ x: window.innerWidth - 100, y: window.innerHeight - 160 }}
+
     >
       <div
         ref={nodeRef}
         className="fixed z-[9999] select-none"
-        style={{ position: 'fixed' }}
+        style={{ position: 'fixed', right: 16, bottom: 16 }}
       >
         {isOpen ? (
           <AIChatPanel />

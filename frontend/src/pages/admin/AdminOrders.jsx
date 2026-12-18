@@ -1,3 +1,5 @@
+import useAuthStore from '@/store/useAuthStore'
+import { Modal, message } from 'antd'
 import React, { useState, useEffect } from 'react'
 import { Card, Table, Tag, Button, Space, Badge, Typography, Select, Input } from 'antd'
 import { TruckOutlined } from '@ant-design/icons'
@@ -25,8 +27,7 @@ export default function AdminOrders() {
 
   const fetchOrders = async (status = '') => {
     setLoading(true)
-    const token = localStorage.getItem('token') ||
-      (() => { try { return JSON.parse(localStorage.getItem('guinongtong-auth') || '{}')?.state?.token } catch { return null } })()
+    const token = useAuthStore.getState().token
     const params = new URLSearchParams({ pageNum: 1, pageSize: 50 })
     if (status) params.set('status', status)
     try {
@@ -34,9 +35,10 @@ export default function AdminOrders() {
         headers: token ? { Authorization: `Bearer ${token}` } : {}
       })
       const json = await res.json()
+      if(!res.ok) throw new Error(json.message)
       setOrders(json.data?.list || [])
       setTotal(json.data?.total || 0)
-    } catch {}
+    } catch(e) {message.error(e.message)}
     setLoading(false)
   }
 
@@ -67,12 +69,10 @@ export default function AdminOrders() {
     { title: '时间', dataIndex: 'created_at', key: 'created_at', render: v => v?.slice(0, 10) },
     {
       title: '操作', key: 'action',
-      render: () => (
-        <Space>
-          <Button size="small" type="link">详情</Button>
-          <Button size="small" type="link" icon={<TruckOutlined />}>物流</Button>
-        </Space>
-      )
+      render: (_, row) => <Button type="link" onClick={() => Modal.info({
+        title: row.order_no,
+        content: <div>{row.product_name} · {row.quantity} {row.unit}<br/>{row.farmer_name} → {row.buyer_name}<br/>{row.destination_country} {row.port_of_entry}</div>
+      })}>详情</Button>
     }
   ]
 

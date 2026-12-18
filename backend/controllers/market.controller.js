@@ -154,7 +154,8 @@ exports.getMarketProducts = async (req, res, next) => {
          p.price, p.unit, p.stock, p.min_order_qty,
          p.origin, p.cover_image, p.images,
          p.hs_code, p.status,
-         p.certifications,
+         (SELECT JSON_ARRAYAGG(c.cert_type) FROM certifications c WHERE c.product_id = p.id
+            AND c.status = 'approved' AND (c.expiry_date IS NULL OR c.expiry_date >= CURDATE())) AS certifications,
          p.farmer_id,
          u.nickname AS farmer_name,
          u.avatar AS farmer_avatar,

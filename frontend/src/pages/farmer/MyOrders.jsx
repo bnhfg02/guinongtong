@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react'
 import { Table, Card, Tag, Button, Space, Tabs, Badge, Spin, message } from 'antd'
 import { EyeOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
-import { getOrders } from '@/api/orders'
+import { getOrders, updateOrderStatus } from '@/api/orders'
 
 const statusMap = {
+  processing: { label: '备货中', color: 'blue' },
+  pending: { label: '待确认', color: 'orange' },
   pending_confirm: { label: '待确认', color: 'orange' },
   confirmed: { label: '已确认', color: 'blue' },
   shipped: { label: '运输中', color: 'processing' },
@@ -44,11 +46,22 @@ export default function MyOrders() {
 
   const filterOrders = (tab) => {
     if (tab === 'all') return orders
-    if (tab === 'active') return orders.filter(o => ['confirmed', 'shipped', 'customs'].includes(o.status))
+    if (tab === 'active') return orders.filter(o => ['pending', 'confirmed', 'processing', 'shipped', 'customs'].includes(o.status))
     if (tab === 'completed') return orders.filter(o => ['delivered', 'completed'].includes(o.status))
     return orders.filter(o => o.status === tab)
   }
 
+  const [pending,setPending] = useState(null)
+  const advance = async (row,status) => {
+    setPending(row.id)
+    try {
+      const result = await updateOrderStatus(row.id,status)
+      setOrders(list => list.map(o=>o.id===row.id ? {...o,status:result.data.status} : o))
+      message.success('订单状态已更新')
+    } catch(e) {message.error(e.message || '更新失败，请刷新重试')}
+    finally {setPending(null)}
+  }
+  const actions = {pending:['confirmed','确认订单'],confirmed:['processing','开始备货'],processing:['shipped','发货']}
   const columns = [
     {
       title: '订单号',
@@ -73,7 +86,7 @@ export default function MyOrders() {
     {
       title: '数量',
       dataIndex: 'quantity',
-      render: (v, r) => `${(v ?? r.quantityKg)?.toLocaleString()} kg`
+      render: (v, r) => `${(v ?? r.quantityKg)?.toLocaleString()} ${r.unit}`
     },
     {
       title: '金额',
@@ -100,7 +113,9 @@ export default function MyOrders() {
     {
       title: '操作',
       render: (_, r) => (
-        <Space>
+        <Space wrap>
+          {actions[r.status] && <Button type="primary" size="small" loading={pending===r.id} onClick={()=>advance(r,actions[r.status][0])}>{actions[r.status][1]}</Button>}
+          {['pending','confirmed'].includes(r.status) && <Button size="small" disabled={pending===r.id} onClick={()=>{if(window.confirm('取消这笔订单并退回库存？')) advance(r,'cancelled')}}>取消</Button>}
           <Button size="small" icon={<EyeOutlined />} onClick={() => navigate(`/farmer/logistics/${r.id}`)}>
             物流
           </Button>
@@ -109,7 +124,7 @@ export default function MyOrders() {
     },
   ]
 
-  const activeOrders = orders.filter(o => ['confirmed', 'shipped', 'customs'].includes(o.status))
+  const activeOrders = orders.filter(o => ['pending', 'confirmed', 'processing', 'shipped', 'customs'].includes(o.status))
   const completedOrders = orders.filter(o => ['delivered', 'completed'].includes(o.status))
 
   const tabs = [

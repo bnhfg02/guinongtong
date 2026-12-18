@@ -24,18 +24,6 @@ const resolveImageUrl = (src) => {
   return src
 }
 
-// 本地存储 key（与 AddProduct 共享）
-const PRODUCTS_STORAGE_KEY = 'guinongtong-farmer-products'
-
-// 从本地存储获取商品列表
-const getLocalProducts = () => {
-  try {
-    return JSON.parse(localStorage.getItem(PRODUCTS_STORAGE_KEY) || '[]')
-  } catch (e) {
-    return []
-  }
-}
-
 export default function MyProducts() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -50,98 +38,23 @@ export default function MyProducts() {
   const [diagnosticInfo, setDiagnosticInfo] = useState(null)
   const [showDiagnostic, setShowDiagnostic] = useState(false)
 
-  // 演示数据（用于Fallback）
-  const DEMO_PRODUCTS = [
-    {
-      id: 'demo-1',
-      name_zh: '沃柑 特级',
-      name_en: 'Wogan Orange Premium',
-      category: '沃柑',
-      grade: '特级',
-      price: 9.5,
-      unit: 'kg',
-      stock: 5000,
-      min_order_qty: 500,
-      origin: '广西桂林',
-      cover_image: null,
-      images: [],
-      status: 'active',
-      certifications: ['有机认证', '绿色食品'],
-      view_count: 128,
-      inquiry_count: 23,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-2',
-      name_zh: '八角 一级',
-      name_en: 'Star Anise Grade A',
-      category: '八角',
-      grade: '一级',
-      price: 52.0,
-      unit: 'kg',
-      stock: 800,
-      min_order_qty: 100,
-      origin: '广西南宁',
-      cover_image: null,
-      images: [],
-      status: 'active',
-      certifications: ['地理标志'],
-      view_count: 89,
-      inquiry_count: 15,
-      created_at: new Date(Date.now() - 86400000).toISOString(),
-    }
-  ]
-
-  // 通用加载数据函数
   const loadProducts = async () => {
     console.log('[MyProducts] 🚀 开始加载商品列表...')
     setLoading(true)
     
-    // 1. 先读取本地存储（优先！）
-    let localProducts = []
     try {
-      localProducts = getLocalProducts()
-      console.log('[MyProducts] 📦 本地存储读取结果:', localProducts.length, '个商品')
-      console.log('[MyProducts] 📦 本地存储数据:', localProducts)
+      const res = await getMarketProducts({ pageSize: 100, farmerId: user.id })
+      setData(res.data.list)
+      setDataSource('api')
     } catch (e) {
-      console.error('[MyProducts] ❌ 读取本地存储失败:', e)
-      localProducts = []
-    }
-    
-    if (localProducts.length > 0) {
-      console.log('[MyProducts] ✅ 使用本地存储数据')
-      setData(localProducts)
-      setDataSource('local')
-      setLoading(false)
-      return  // 有本地数据就直接使用，不需要等API
-    } else {
-      console.log('[MyProducts] 本地存储为空')
-    }
-    
-    // 2. 再尝试API（不阻塞）
-    try {
-      const res = await getMarketProducts({ pageSize: 100, farmerId: user?.id })
-      const list = res?.data?.list || res?.list || []
-      if (list.length > 0) {
-        console.log('[MyProducts] ✅ 使用API数据')
-        setData(list)
-        setDataSource('api')
-      } else {
-        console.log('[MyProducts] API没有返回数据，使用演示数据')
-        setData(DEMO_PRODUCTS)
-        setDataSource('demo')
-      }
-    } catch (e) {
-      console.warn('[MyProducts] API失败:', e.message)
-      console.log('[MyProducts] 使用演示数据')
-      setData(DEMO_PRODUCTS)
-      setDataSource('demo')
+      setData([])
+      message.error(e.message || '商品加载失败')
     } finally {
       setLoading(false)
     }
   }
 
-  // ✅ 始终优先读取本地存储
+  // 从当前农户账号获取商品
   useEffect(() => {
     console.log('[MyProducts] 页面加载或路由变化，强制刷新数据')
     loadProducts()

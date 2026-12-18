@@ -5,6 +5,7 @@ import { ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import router from './router'
 import './index.css'
+import './grove.css'
 import './i18n'
 
 // 启动 MSW Mock（开发模式）
@@ -28,8 +29,9 @@ prepare().then(() => {
         locale={zhCN}
         theme={{
           token: {
-            colorPrimary: '#22c55e',
-            borderRadius: 8,
+            colorPrimary: '#12664d',
+            borderRadius: 10,
+            colorText: '#173d32',
             fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif",
           },
         }}

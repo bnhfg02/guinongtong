@@ -11,6 +11,7 @@ const MOCK_USERS = [
 ]
 
 export default function AdminUsers() {
+  const [term,setTerm]=React.useState('')
   const columns = [
     { title: 'ID', dataIndex: 'id', key: 'id', width: 60 },
     {
@@ -43,10 +44,10 @@ export default function AdminUsers() {
     { title: '注册时间', dataIndex: 'createdAt', key: 'createdAt' },
     {
       title: '操作', key: 'action',
-      render: () => (
+      render: (_,r) => (
         <Space>
-          <Button size="small" type="link">查看</Button>
-          <Button size="small" type="link" danger>禁用</Button>
+          <Button size="small" type="link" onClick={()=>window.alert(r.nickname+' · '+r.username+' · '+r.region)}>查看</Button>
+          <Button size="small" type="link" disabled danger>禁用</Button>
         </Space>
       )
     },
@@ -56,10 +57,10 @@ export default function AdminUsers() {
     <div>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-800 m-0">用户管理</h2>
-        <Input.Search placeholder="搜索用户名/昵称" style={{ width: 240 }} prefix={<SearchOutlined />} />
+        <Input.Search onChange={e=>setTerm(e.target.value.trim())} placeholder="搜索用户名/昵称" style={{ width: 240 }} prefix={<SearchOutlined />} />
       </div>
       <Card className="rounded-2xl shadow-sm" styles={{ body: { padding: '0 0 8px' } }}>
-        <Table dataSource={MOCK_USERS} columns={columns} rowKey="id" size="middle" />
+        <Table dataSource={MOCK_USERS.filter(r=>(r.nickname+r.username).includes(term))} columns={columns} rowKey="id" size="middle" />
       </Card>
     </div>
   )

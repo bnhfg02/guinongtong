@@ -33,7 +33,7 @@ export default function AIChatPanel() {
   return (
     <div
       className="bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-100"
-      style={{ width: 380, height: 580 }}
+      style={{ width: 'min(380px, calc(100vw - 32px))', height: 'min(580px, calc(100dvh - 32px))' }}
     >
       {/* 头部（可拖拽区域） */}
       <div

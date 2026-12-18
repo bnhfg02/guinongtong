@@ -54,7 +54,7 @@ export default function Register() {
       if ((json.code === 200 || json.code === 201) && json.data?.token) {
         const { token, user } = json.data
         login(user, token)
-        message.success('注册成功，欢迎加入桂农智联！')
+        message.success('注册成功，欢迎加入桂农通！')
         navigate(ROLE_REDIRECT[user.role] || '/', { replace: true })
       } else {
         message.error(json.message || '注册失败，请稍后重试')

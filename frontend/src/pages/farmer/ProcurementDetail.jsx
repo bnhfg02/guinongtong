@@ -1,3 +1,4 @@
+import { useParams, useNavigate } from 'react-router-dom'
 import React, { useState, useEffect } from 'react'
 import { Modal, Button, Tag, Descriptions, Spin, Empty, Input, InputNumber, message, Divider, Image, Upload } from 'antd'
 import {
@@ -15,7 +16,7 @@ import {
   CalendarOutlined,
   TagsOutlined
 } from '@ant-design/icons'
-import { getProcurements, matchProcurement } from '@/api/procurement'
+import { getProcurement, matchProcurement } from '@/api/procurement'
 import useAuthStore from '@/store/useAuthStore'
 import dayjs from 'dayjs'
 import 'dayjs/locale/zh-cn'
@@ -36,7 +37,10 @@ const COUNTRY_FLAGS = {
   '中国': '🇨🇳', '老挝': '🇱🇦', '柬埔寨': '🇰🇭',
 }
 
-export default function ProcurementDetailModal({ visible, onClose, procurementId }) {
+export default function ProcurementDetailModal(props) {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { visible = Boolean(id), procurementId = id, onClose = () => navigate('/farmer/procurement') } = props
   const { user } = useAuthStore()
   
   const [procurement, setProcurement] = useState(null)
@@ -59,14 +63,7 @@ export default function ProcurementDetailModal({ visible, onClose, procurementId
   const fetchProcurementDetail = async () => {
     setLoading(true)
     try {
-      const res = await getProcurements({ pageSize: 1000, status: 'open' })
-      console.log('[ProcurementDetailModal] API响应:', res)
-      
-      const list = res.data?.list || res.data || []
-      console.log('[ProcurementDetailModal] 需求列表:', list, '查找ID:', procurementId)
-      
-      const found = list.find(item => item.id === procurementId || String(item.id) === String(procurementId))
-      
+      const { data: found } = await getProcurement(procurementId)
       if (found) {
         console.log('[ProcurementDetailModal] 找到需求:', found)
         setProcurement(found)
@@ -77,7 +74,8 @@ export default function ProcurementDetailModal({ visible, onClose, procurementId
       }
     } catch (err) {
       console.warn('[ProcurementDetailModal] 加载失败:', err)
-      // 预览模式下静默处理
+      message.error('无法读取采购需求')
+      onClose()
     } finally {
       setLoading(false)
     }
@@ -101,7 +99,7 @@ export default function ProcurementDetailModal({ visible, onClose, procurementId
       setMatchModalVisible(false)
     } catch (err) {
       console.warn('[ProcurementDetailModal] 提交失败:', err)
-      // 预览模式下静默处理
+      message.error(err.message || '提交报价失败')
     } finally {
       setMatching(false)
     }

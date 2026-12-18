@@ -54,6 +54,7 @@ export default function BuyerLayout() {
         current.key.length > longest.key.length ? current : longest
       ).key
     }
+    if(location.pathname.startsWith('/buyer/trace/')) return '/buyer/market'
     return '/buyer'
   })()
 
@@ -83,8 +84,12 @@ export default function BuyerLayout() {
   }, [])
 
   return (
-    <Layout className="min-h-screen">
+    <Layout className="min-h-screen gnt-shell">
+      {!collapsed && <button className="gnt-shade" aria-label="关闭导航" onClick={()=>setCollapsed(true)}/>}
       <Sider
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
         collapsible
         collapsed={collapsed}
         onCollapse={setCollapsed}
@@ -92,10 +97,10 @@ export default function BuyerLayout() {
         style={{ background: 'linear-gradient(180deg, #1e3a5f 0%, #1e40af 100%)' }}
       >
         <div className="flex items-center gap-2 px-4 py-5 border-b border-blue-700">
-          <div className="text-3xl">🍊</div>
+          <button className="gnt-logo" aria-label="返回首页" onClick={()=>navigate('/')}><i/></button>
           {!collapsed && (
             <div>
-              <div className="text-white font-bold text-base leading-tight">桂农智联</div>
+              <div className="text-white font-bold text-base leading-tight">桂农通</div>
               <div className="text-blue-300 text-xs">GuiNongTong · ASEAN</div>
             </div>
           )}
@@ -105,7 +110,7 @@ export default function BuyerLayout() {
           mode="inline"
           selectedKeys={[selectedKey]}
           items={menuItems}
-          onClick={({ key }) => navigate(key)}
+          onClick={({ key }) => { navigate(key); if(window.innerWidth<992)setCollapsed(true) }}
           style={{ background: 'transparent', border: 'none', marginTop: 8, fontSize: 14 }}
           theme="dark"
         />
@@ -116,6 +121,7 @@ export default function BuyerLayout() {
           className="flex items-center justify-between px-6"
           style={{ background: '#fff', borderBottom: '1px solid #dbeafe', height: 64, lineHeight: '64px' }}
         >
+          <button className="gnt-menu" aria-label="切换导航" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button>
           <div className="flex items-center gap-3">
             <div className="px-3 py-1 rounded-full text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200">
               🛒 {t('nav.buyerRoleTag', '采购商端')}

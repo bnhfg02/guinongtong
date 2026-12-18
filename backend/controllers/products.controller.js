@@ -81,7 +81,8 @@ exports.getList = async (req, res, next) => {
          p.name_zh, p.name_en, p.name_vi, p.name_th,
          p.category, p.price, p.unit, p.stock, p.min_order_qty, p.grade, p.view_count, p.origin,
          p.cover_image, p.images, p.hs_code, p.status,
-         p.certifications,
+         (SELECT JSON_ARRAYAGG(c.cert_type) FROM certifications c WHERE c.product_id = p.id
+            AND c.status = 'approved' AND (c.expiry_date IS NULL OR c.expiry_date >= CURDATE())) AS certifications,
          p.farmer_id, u.nickname AS farmer_name, u.country AS farmer_country,
          p.created_at, p.updated_at
        FROM products p
@@ -125,6 +126,8 @@ exports.getDetail = async (req, res, next) => {
     const rows = await query(
       `SELECT
          p.*,
+         (SELECT JSON_ARRAYAGG(c.cert_type) FROM certifications c WHERE c.product_id = p.id
+            AND c.status = 'approved' AND (c.expiry_date IS NULL OR c.expiry_date >= CURDATE())) AS verified,
          p.name_${langField} AS name,
          p.description_${langField} AS description,
          u.nickname AS farmer_name, u.phone AS farmer_phone,
@@ -143,7 +146,7 @@ exports.getDetail = async (req, res, next) => {
     const product = {
       ...rows[0],
       images: parsedImages,
-      certifications: safeParseJSON(rows[0].certifications, []),
+      certifications: safeParseJSON(rows[0].verified, []),
       // ✅ 智能封面图回退：如果 cover_image 为空，从 images 数组取第一张
       cover_image: rows[0].cover_image || (parsedImages.length > 0 ? (parsedImages[0].url || '') : ''),
     };
@@ -284,9 +287,9 @@ exports.create = async (req, res, next) => {
          (id, farmer_id, name_zh, name_en, name_vi, name_th,
           description_zh, description_en, description_vi, description_th,
           description,
-          category, price, unit, stock, min_order_qty, origin,
+          category, grade, price, unit, stock, min_order_qty, origin,
           cover_image, images, hs_code, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         productId, farmerId,
         name_zh.trim(), (name_en || name_zh).trim(), (name_vi || '').trim(), (name_th || '').trim(),
@@ -295,7 +298,7 @@ exports.create = async (req, res, next) => {
         (description_vi || '').trim(),
         (description_th || '').trim(),
         cleanedDescription,
-        category.trim(), Math.round(priceNum * 100) / 100, unit, stockNum, minOrderQtyNum, (origin || '').trim(),
+        category.trim(), req.body.grade || '', Math.round(priceNum * 100) / 100, unit, stockNum, minOrderQtyNum, (origin || '').trim(),
         cover_image || '', JSON.stringify(imagesArray), hs_code || '',
         'active',  // status值
         now, now,
@@ -308,7 +311,7 @@ exports.create = async (req, res, next) => {
     }
 
     console.log(`[Products] ✅ 商品创建成功: ID=${productId}, FarmerID=${farmerId}, Name=${name_zh}, Price=${priceNum}, Stock=${stockNum}`);
-    return success(res, newProduct[0], '商品发布成功！系统正在为您生成四语言详情页...', 201);
+    return success(res, newProduct[0], '商品发布成功', 201);
   } catch (err) {
     console.error('[Products] ❌ 创建商品失败详情:', {
       message: err.message,
@@ -348,10 +351,17 @@ exports.update = async (req, res, next) => {
       return error(res, '无权修改此商品', 403);
     }
 
+    for (const field of ['price', 'stock', 'min_order_qty']) {
+      const value = req.body[field];
+      if (value !== undefined && (!Number.isFinite(Number(value)) || Number(value) <= 0 ||
+          (field === 'min_order_qty' && !Number.isInteger(Number(value))))) {
+        return error(res, '请检查价格、库存和起订量', 400);
+      }
+    }
     const allowedFields = [
       'name_zh', 'name_en', 'name_vi', 'name_th',
       'description_zh', 'description_en', 'description_vi', 'description_th',
-      'category', 'price', 'unit', 'stock', 'origin',
+      'description', 'grade', 'min_order_qty', 'category', 'price', 'unit', 'stock', 'origin',
       'cover_image', 'images', 'hs_code', 'status',
     ];
 

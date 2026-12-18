@@ -89,8 +89,9 @@ exports.create = async (req, res, next) => {
       requirements,
     } = req.body;
 
+    if (req.user.role !== 'buyer') return error(res, '仅采购商可发布需求', 403);
     if (!product_name) return error(res, '请填写采购产品名称', 400);
-    if (!quantity || isNaN(quantity)) return error(res, '请填写有效的采购数量', 400);
+    if (!Number.isFinite(Number(quantity)) || Number(quantity) <= 0) return error(res, '请填写有效的采购数量', 400);
     if (!destination_country) return error(res, '请填写目的地国家', 400);
 
     const id = uuidv4();
@@ -162,7 +163,11 @@ exports.getDetail = async (req, res, next) => {
 exports.matchSupply = async (req, res, next) => {
   try {
     const { id } = req.params;
+    if (req.user.role !== 'farmer') return error(res, '仅农户可报价', 403);
     const { offer_price, offer_quantity, message } = req.body;
+    if (![offer_price, offer_quantity].every(x => Number.isFinite(Number(x)) && Number(x) > 0)) {
+      return error(res, '报价和数量必须大于零', 400);
+    }
     const farmerId = req.user.id;
 
     // 检查采购需求是否存在

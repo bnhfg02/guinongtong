@@ -36,8 +36,12 @@ export default function AdminLayout() {
     )?.key || '/admin'
 
   return (
-    <Layout className="min-h-screen">
+    <Layout className="min-h-screen gnt-shell">
+      {!collapsed && <button className="gnt-shade" aria-label="关闭导航" onClick={()=>setCollapsed(true)}/>}
       <Sider
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
         collapsible
         collapsed={collapsed}
         onCollapse={setCollapsed}
@@ -45,10 +49,10 @@ export default function AdminLayout() {
         style={{ background: 'linear-gradient(180deg, #1e1b4b 0%, #3730a3 100%)' }}
       >
         <div className="flex items-center gap-2 px-4 py-5 border-b border-indigo-700">
-          <div className="text-3xl">🍊</div>
+          <button className="gnt-logo" aria-label="返回首页" onClick={()=>navigate('/')}><i/></button>
           {!collapsed && (
             <div>
-              <div className="text-white font-bold text-base leading-tight">桂农智联</div>
+              <div className="text-white font-bold text-base leading-tight">桂农通</div>
               <div className="text-indigo-300 text-xs">管理控制台</div>
             </div>
           )}
@@ -58,7 +62,7 @@ export default function AdminLayout() {
           mode="inline"
           selectedKeys={[selectedKey]}
           items={menuItems}
-          onClick={({ key }) => navigate(key)}
+          onClick={({ key }) => { navigate(key); if(window.innerWidth<992)setCollapsed(true) }}
           style={{ background: 'transparent', border: 'none', marginTop: 8, fontSize: 14 }}
           theme="dark"
         />
@@ -69,11 +73,12 @@ export default function AdminLayout() {
           className="flex items-center justify-between px-6"
           style={{ background: '#fff', borderBottom: '1px solid #e0e7ff', height: 64, lineHeight: '64px' }}
         >
+          <button className="gnt-menu" aria-label="切换导航" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button>
           <div className="flex items-center gap-3">
             <div className="px-3 py-1 rounded-full text-sm font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200">
               ⚙️ 管理后台
             </div>
-            <span className="text-gray-500 text-sm">桂农智联·东盟跨境助农平台</span>
+            <span className="text-gray-500 text-sm">桂农通·东盟跨境助农平台</span>
           </div>
 
           <div className="flex items-center gap-4">
@@ -115,6 +120,7 @@ export default function AdminLayout() {
         </Header>
 
         <Content style={{ background: '#f5f3ff', minHeight: 'calc(100vh - 64px)', padding: 24 }}>
+          {['/admin/users','/admin/settings','/admin/analytics','/admin'].includes(location.pathname) && <p className="gnt-notice">演示页面 · 部分数据和管理操作仅供预览，不会写入数据库。</p>}
           <Outlet />
         </Content>
       </Layout>

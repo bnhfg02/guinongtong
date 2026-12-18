@@ -28,5 +28,6 @@ export default function ProtectedRoute({ children }) {
     return <Navigate to="/login" state={{ from: location }} replace />
   }
 
+  if (location.pathname.split('/')[1] !== user.role) return <Navigate to={'/' + user.role} replace />
   return children
 }

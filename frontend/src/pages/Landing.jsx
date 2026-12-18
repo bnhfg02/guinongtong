@@ -53,12 +53,17 @@ export default function Landing() {
     const targetPath = role === 'farmer' ? '/farmer' : role === 'admin' ? '/admin' : '/buyer'
     const { isLoggedIn } = useAuthStore.getState()
 
-    if (isLoggedIn) {
+    if (isLoggedIn && useAuthStore.getState().user?.role === role) {
       navigate(targetPath)
       return
     }
 
-    await setDemoUser(role)
+    try {
+      await setDemoUser(role)
+    } catch {
+      navigate('/login')
+      return
+    }
     navigate(targetPath, { replace: true })
   }
 

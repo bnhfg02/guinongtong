@@ -1,238 +1,112 @@
-# 桂农通 (GuinongTong) - 启动说明
+# 桂农通 · 东盟跨境助农小助手
 
-## 项目简介
+桂农通是一个面向广西农户和东盟采购商的校园 Web 项目。农户发布商品、价格和起订量，采购商按品类和名称寻找货源，还可以沿时间线查看一批沃柑从种植到发运的记录。界面沿用“桂农智联”名称。
 
-桂农通·东盟跨境助农小助手 - 中国大学生计算机设计大赛参赛项目
+[本地运行](#本地运行) · [查看源码](#功能与源码) · [复测](#复测)
 
-### 技术栈
+## 采购商视角
 
-| 模块 | 技术 | 版本 |
-|------|------|------|
-| 前端 | React | 19.2.4 |
-| 前端构建 | Vite | 8.0.4 |
-| 后端 | Node.js | 18+ LTS |
-| 后端框架 | Express | 4.18.2 |
-| 数据库 | MySQL | 8.0+ |
-| UI组件 | Ant Design | 6.3.5 |
+**找货源**　打开农产品市场，选择“柑橘”，8 件示例商品中会留下 3 件。可以按价格排序，也可以搜索中文、英文、越南语或泰语商品名。卡片上的起订量来自商品记录。
 
-## 快速启动
+![采购商的产品市场，展示商品搜索、品类筛选、价格与起订量](docs/market.png)
 
-### 方法一：一键启动（推荐）
+**查来源**　武鸣沃柑的样例有 7 条记录。点击任一阶段可展开地点和操作人。后端按商品编号查询 MySQL 并按时间排序，页面展示的是数据库记录，不提供第三方认证。
 
-**Windows 用户**：
-```bash
-# 双击运行或在命令行执行
-start-services.bat
-```
+![武鸣沃柑的溯源时间线，展开种植阶段](docs/trace.png)
 
-**功能说明**：
-- 自动检测 Node.js 环境
-- 自动安装前后端依赖
-- 自动检测端口占用并提示
-- 自动启动后端服务（端口 3001）
-- 自动启动前端服务（端口 5173）
-- 可选自动打开浏览器
+截图来自本地运行的演示库。商品图片为示意，部分页面的经营指标为静态示例，不能作为平台实际交易或用户规模的依据。
 
-### 方法二：使用 npm 命令
+## 功能与源码
 
-```bash
-# 进入项目目录
+| 场景 | 实现 | 代码入口 |
+| --- | --- | --- |
+| 发布商品 | 校验农户身份、价格、库存和起订量，写入商品表 | [商品控制器](backend/controllers/products.controller.js) |
+| 浏览与筛选 | 市场页加载最多 100 件商品后在浏览器内筛选。列表 API 另支持分页、价格区间和产地条件 | [市场页面](frontend/src/pages/buyer/ProductMarket.jsx) · [接口路由](backend/routes/products.routes.js) |
+| 登录与权限 | bcrypt 校验密码，JWT 中间件验证受保护请求 | [登录](backend/controllers/auth.controller.js) · [认证](backend/middlewares/auth.middleware.js) |
+| 查询溯源 | 根据商品编号关联农户与阶段记录，按时间展示 | [后端查询](backend/controllers/logistics.controller.js) · [时间线](frontend/src/pages/buyer/TraceVerify.jsx) |
+| 助农问答 | 将语言、角色和页面路径加入提示词，通过火山方舟的 OpenAI 兼容接口获取回答，使用 SSE 逐段返回 | [模型服务](backend/services/aiService.js) · [前端读取](frontend/src/hooks/useAIChat.js) |
+
+前端采用 React 19、Vite 8、Ant Design、Zustand 和 i18next。后端采用 Node.js、Express 和 mysql2。界面提供中、英、越、泰语言资源，部分页面仍含中文文案。
+
+## 本地运行
+
+以下步骤适用于全新副本。验证环境为 Windows、Node.js 24 和 MySQL 8.0。请先启动本机 MySQL，预留 3001 和 5173 端口。
+
+### 1. 安装依赖
+
+```sh
+git clone https://github.com/bnhfg02/guinongtong.git
 cd guinongtong
-
-# 安装所有依赖（首次运行）
-npm run install:all
-
-# 启动开发环境（同时启动前后端）
-npm run dev
+npm ci
+npm ci --prefix backend
+npm ci --prefix frontend
 ```
 
-### 方法三：手动启动
+### 2. 创建演示库
 
-**启动后端服务**：
-```bash
-cd backend
-npm install
-npm run dev
+**仅在没有同名数据库的本地测试实例执行一次。** 在项目根目录打开 MySQL 客户端，使用有建库权限的本地账号。已有数据时请换用独立实例，不要强制继续执行脚本。
+
+```sh
+mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4
 ```
 
-**启动前端服务**（新开终端）：
-```bash
-cd frontend
-npm install
-npm run dev
+先检查库名，确认查询结果为空再执行第二行。
+
+```sql
+SHOW DATABASES LIKE 'guinongtong';
+SOURCE backend/sql/init.sql;
 ```
 
-## 服务地址
+脚本创建 13 张表并写入 9 个演示用户、8 件商品和 2 笔订单。无需再运行 seed.sql 或旧修复脚本。
 
-| 服务 | 地址 | 说明 |
-|------|------|------|
-| 前端页面 | http://localhost:5173 | 开发服务器 |
-| 后端API | http://localhost:3001/api | RESTful API |
-| 健康检查 | http://localhost:3001/health | 服务状态 |
+### 3. 配置后端
 
-## 常用页面
+在 backend 目录创建 .env 文件，填入有权读写演示库的本地账号和密码。用下面的命令生成独立的 JWT 密钥，将输出填入 JWT_SECRET。
 
-| 角色 | 路径 | 说明 |
-|------|------|------|
-| 首页 | / | 登录/注册页面 |
-| 农户端 | /farmer | 农户工作台 |
-| 采购商 | /buyer | 采购商工作台 |
-| 管理员 | /admin | 管理后台 |
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-## 环境要求
-
-### 必装依赖
-- **Node.js** >= v18 LTS
-  - 下载地址: https://nodejs.org/
-- **MySQL** >= 8.0
-  - 默认配置: localhost:3306
-  - 默认数据库: guinongtong
-  - 默认用户: root / 1234
-
-### 可选依赖
-- **MySQL Client**（用于数据库连接测试）
-
-## 数据库配置
-
-创建 `.env` 文件（参考 `.env.example`）：
-
-```env
-# 数据库配置
-DB_HOST=localhost
+```dotenv
+DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_NAME=guinongtong
-DB_USER=root
-DB_PASSWORD=1234
-
-# 服务配置
+DB_USER=your_local_user
+DB_PASS=your_local_password
+JWT_SECRET=replace_with_generated_value
 PORT=3001
-JWT_SECRET=your-secret-key
-
-# AI配置（可选）
-OPENAI_API_KEY=your-api-key
 ```
 
-### 初始化数据库
+商品、登录和溯源功能不需要模型密钥。要使用真实问答，在同一文件增加 ARK_API_KEY 和 ARK_MODEL_ID，填写自己的火山方舟密钥与模型或推理接入点 ID。调用可能产生费用。未配置时聊天接口返回 503，前端将示例回复标为离线内容。
 
-```bash
-cd backend
+前端默认无需 .env。请勿将密钥写入 VITE_ 变量或提交到 Git。
 
-# 执行初始化脚本
-node init-db.js
+### 4. 启动并体验
 
-# 或手动执行SQL文件
-mysql -u root -p1234 guinongtong < sql/init.sql
-```
+在仓库根目录运行：
 
-## 项目结构
-
-```
-guinongtong/
-├── backend/           # 后端服务
-│   ├── config/        # 配置文件
-│   ├── controllers/   # 控制器
-│   ├── routes/        # 路由
-│   ├── services/      # 业务逻辑
-│   ├── middlewares/   # 中间件
-│   ├── sql/           # 数据库脚本
-│   ├── scripts/       # 一次性维护脚本（数据修复/诊断，不参与运行时）
-│   ├── uploads/       # 上传文件（仅被数据库引用的演示图入库）
-│   ├── app.js         # Express 应用装配
-│   └── server.js      # 入口文件
-├── frontend/          # 前端应用
-│   ├── src/
-│   │   ├── pages/     # 页面组件
-│   │   ├── components/# 通用组件
-│   │   ├── api/       # API接口
-│   │   └── store/     # 状态管理
-│   └── package.json
-├── start-services.bat # 一键启动脚本
-├── troubleshoot.bat   # 问题排查脚本
-└── package.json
-```
-
-## 常见问题
-
-### 端口被占用
-- 后端默认端口: 3001
-- 前端默认端口: 5173
-- 启动脚本会自动检测端口占用，可选择终止占用进程
-
-### 数据库连接失败
-1. 确保 MySQL 服务正在运行
-2. 检查 `.env` 文件中的数据库配置
-3. 确认数据库用户名和密码正确
-
-### 依赖安装失败
-```bash
-# 清除缓存后重新安装
-npm cache clean --force
-npm install
-```
-
-### 前端页面无法打开
-- 等待10-20秒让服务完全启动
-- 检查前端终端是否有报错信息
-- 确认端口 5173 未被占用
-
-## 命令参考
-
-```bash
-# 安装依赖
-npm run install:all
-
-# 启动开发环境
+```sh
 npm run dev
-npm run dev:backend   # 仅启动后端
-npm run dev:frontend  # 仅启动前端
-
-# 构建生产版本
-npm run build
-
-# 预览生产版本
-npm run preview
 ```
 
-## 生产部署
+打开 [登录页](http://127.0.0.1:5173/login)，选择账号密码登录。下列账号仅供本地演示，**请勿将演示库直接暴露到公网**。
 
-前端构建成静态文件交给 Nginx，后端用 PM2 守护，Nginx 把 `/api` 反向代理到 Node —— 前后端同源，省掉跨域配置。
+| 角色 | 用户名 | 密码 | 体验路径 |
+| --- | --- | --- | --- |
+| 采购商 | buyer_vietnam | password | [产品市场](http://127.0.0.1:5173/buyer/market) → [沃柑溯源](http://127.0.0.1:5173/buyer/trace/p-citrus-001) |
+| 农户 | farmer_wuming | password | [发布商品](http://127.0.0.1:5173/farmer/products/add)，起订量不能超过库存 |
 
-仓库里的 `deploy/` 目录存放可直接使用的配置模板：
+## 复测
 
-| 文件 | 用途 |
-| --- | --- |
-| `deploy/nginx.conf` | 静态托管 + `/api` 反代 + 静态资源 30 天 immutable 缓存 |
-| `deploy/ecosystem.config.js` | PM2 进程守护（崩溃自动拉起、日志落盘、内存超限重启） |
-| `scripts/deploy-build.sh` | 安装依赖并构建前端 |
-| `scripts/deploy-run.sh` | 起一个静态服务器预览构建产物 |
+保持开发服务运行，在另一个终端的项目根目录执行：
 
-### 部署步骤
+```sh
+npm run smoke
+npm run build
+```
 
-1. 服务器准备 Node.js 18+、MySQL 8+、Nginx、PM2
-2. 拉取代码后安装依赖：根目录 `npm install`，再分别进 `backend/` 和 `frontend/` 各跑一次 `npm install`
-3. 复制 `backend/.env.example` 为 `backend/.env`，填入数据库与模型接口配置
-4. 初始化数据库：`cd backend && npm run init-db`
-5. 构建前端：`cd frontend && npm run build`
-6. 启动后端：`pm2 start deploy/ecosystem.config.js`，随后 `pm2 save` 与 `pm2 startup` 注册开机自启
-7. 配置 Nginx：把 `deploy/nginx.conf` 放进 `/etc/nginx/conf.d/`，改掉所有标了 `[替换]` 的域名与路径，执行 `nginx -t && nginx -s reload`
+[接口检查脚本](scripts/smoke.cjs)使用本地演示账号和样例商品，覆盖健康检查、列表分页、详情、英文检索、两个溯源入口、登录、市场访问和角色限制。登录会刷新演示账号的登录时间。脚本不调用大模型。
 
-### 注意
-
-- 两个配置文件里的路径均为占位符，上线前必须替换成服务器实际路径
-- `.env` 已在 `.gitignore` 中，仓库内只保留占位值的 `.env.example`
-- 用户上传的图片默认落在 `backend/uploads/`，Nginx 配置里已做直出，不经过 Node 进程
-
-## 开发模式说明
-
-### Mock 数据
-前端开发环境默认启用 Mock 数据，便于离线开发。如需连接真实后端，请修改配置。
-
-### 热更新
-- 前端：Vite 自动热更新
-- 后端：Nodemon 自动重启
-
-
-
----
-
-**桂农通团队** | 中国大学生计算机设计大赛参赛项目
+- 仅 [健康检查](http://127.0.0.1:3001/health) 成功不能证明数据库连接正常，请同时检查后端日志和商品接口。
+- 市场查询提示缺少字段时，请核对数据库是否由当前版本的初始化脚本创建。旧库需要先备份并迁移。
+- 前端生产构建输出到 frontend/dist。线上部署需要另行配置接口地址、上传目录、SSE 代理和生产账号权限。

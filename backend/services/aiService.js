@@ -227,6 +227,10 @@ async function streamChat(req, res) {
     return res.status(400).json({ code: 400, message: '消息不能为空' });
   }
 
+  if (!process.env.ARK_API_KEY || !process.env.ARK_MODEL_ID) {
+    return res.status(503).json({ code: 503, message: '未配置 AI 服务' });
+  }
+
   // 设置 SSE 响应头
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache');

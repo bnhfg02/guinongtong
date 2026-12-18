@@ -1,7 +1,7 @@
 -- ============================================================
 -- 桂农通（GuiNongTong）初始化测试数据
 -- 执行前请先执行 schema.sql
--- 密码均为 123456，bcrypt hash: $2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+-- 本地演示密码为 password，bcrypt hash: $2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
 -- ============================================================
 
 USE `guinongtong`;

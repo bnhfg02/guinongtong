@@ -88,7 +88,7 @@ exports.getMarketProducts = async (req, res, next) => {
         p.name_en LIKE ? OR 
         p.name_vi LIKE ? OR 
         p.name_th LIKE ? OR
-        p.description LIKE ?
+        COALESCE(p.description, p.description_zh) LIKE ?
       )`);
       const kw = `%${keyword.trim()}%`;
       params.push(kw, kw, kw, kw, kw);
@@ -148,7 +148,7 @@ exports.getMarketProducts = async (req, res, next) => {
       `SELECT DISTINCT
          p.id,
          p.${nameField} AS name,
-         p.${descField} AS description,
+         COALESCE(NULLIF(p.${descField}, ''), p.description_zh) AS description,
          p.name_zh, p.name_en, p.name_vi, p.name_th,
          p.category, p.grade,
          p.price, p.unit, p.stock, p.min_order_qty,
@@ -199,7 +199,7 @@ exports.getMarketProducts = async (req, res, next) => {
         
         // 多语言名称回退
         displayName: row[nameField] || row.name_zh || row.name_en || '未命名商品',
-        displayDescription: row[descField] || row.description_zh || '',
+        displayDescription: row.description || '',
       };
 
       return product;

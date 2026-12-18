@@ -53,7 +53,7 @@ exports.register = async (req, res, next) => {
     if (password.length < 6) {
       return error(res, '密码不能少于6位', 400);
     }
-    const validRoles = ['farmer', 'buyer', 'admin'];
+    const validRoles = ['farmer', 'buyer'];
     if (!validRoles.includes(role)) {
       return error(res, '角色不合法，可选：farmer/buyer/admin', 400);
     }

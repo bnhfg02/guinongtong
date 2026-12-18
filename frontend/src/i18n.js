@@ -18,7 +18,7 @@ i18n
     lng: (() => {
       try {
         const langStore = localStorage.getItem('guinongtong-language')
-        return langStore ? JSON.parse(langStore).language || 'zh' : 'zh'
+        return langStore ? JSON.parse(langStore).state?.language || 'zh' : 'zh'
       } catch {
         return 'zh'
       }

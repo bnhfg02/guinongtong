@@ -101,7 +101,7 @@ export function useAIChat() {
 
     } catch (err) {
       console.warn('[AI] 后端不可用，使用 Mock 回复:', err.message)
-      const mockReply = getMockReply(userInput, user?.role, language)
+      const mockReply = '【离线示例 · 非模型回复】' + getMockReply(userInput, user?.role, language)
       useAIStore.getState().updateMessage(aiMsgId, mockReply, { streaming: false })
     } finally {
       useAIStore.getState().setStreaming(false)

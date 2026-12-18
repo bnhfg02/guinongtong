@@ -31,7 +31,7 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [demoLoading, setDemoLoading] = useState(null)
   const [showDemo, setShowDemo] = useState(false)
-  const [loginMethod, setLoginMethod] = useState('sms')
+  const [loginMethod, setLoginMethod] = useState('password')
   const [countdown, setCountdown] = useState(0)
   const [voiceListening, setVoiceListening] = useState(false)
 
@@ -1144,7 +1144,6 @@ export default function Login() {
               size="middle"
               style={{ marginBottom: 20 }}
               tabBarStyle={{ marginBottom: 16, borderBottomColor: 'rgba(255,255,255,0.1)' }}
-              renderTabPane={false}
             />
 
             {/* ── 表单区域 ── */}

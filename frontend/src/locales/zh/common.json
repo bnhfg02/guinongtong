@@ -70,7 +70,7 @@
       "feature3": "全平台数据看板",
       "button": "进入管理后台"
     },
-    "footer": "对接凭祥友谊关口岸 · 东兴口岸 | CAFTA 零关税政策支持 | 区块链溯源存证"
+    "footer": "校园演示项目 · 广西特色农产品与东盟采购需求对接"
   },
   "stats": {
     "farmers": "注册农民",
@@ -87,7 +87,7 @@
     "platformTitle": "广西农产品",
     "platformSubtitle": "东盟跨境贸易",
     "platformTitleSuffix": "平台",
-    "platformDescription": "连接广西优质农产品与东盟采购商，\nAI赋能供需撮合 · 区块链溯源存证\nCAFTA 零关税政策全面覆盖",
+    "platformDescription": "连接广西优质农产品与东盟采购商，\nAI赋能供需撮合 · 商品溯源记录\nCAFTA 零关税政策全面覆盖",
     "stats": {
       "farmers": "注册农民",
       "buyers": "东盟采购商",
@@ -96,7 +96,7 @@
     },
     "features": {
       "aiMatching": "🤖 AI智能撮合",
-      "blockchain": "🔗 区块链溯源",
+      "blockchain": "🔗 商品溯源",
       "multilingual": "🌏 四语言支持",
       "logistics": "🚚 物流追踪"
     },

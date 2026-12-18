@@ -12,24 +12,13 @@ SET CHARACTER SET utf8mb4;
 -- 第一部分：建表（来自 schema.sql）
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `guinongtong`
+CREATE DATABASE `guinongtong`
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
 
 USE `guinongtong`;
 
 -- 用户表
-DROP TABLE IF EXISTS `ai_chat_history`;
-DROP TABLE IF EXISTS `trace_records`;
-DROP TABLE IF EXISTS `logistics_nodes`;
-DROP TABLE IF EXISTS `logistics`;
-DROP TABLE IF EXISTS `orders`;
-DROP TABLE IF EXISTS `inquiries`;
-DROP TABLE IF EXISTS `procurement_matches`;
-DROP TABLE IF EXISTS `procurement_requests`;
-DROP TABLE IF EXISTS `certifications`;
-DROP TABLE IF EXISTS `products`;
-DROP TABLE IF EXISTS `users`;
 
 CREATE TABLE `users` (
   `id`              VARCHAR(36)  NOT NULL,
@@ -43,6 +32,7 @@ CREATE TABLE `users` (
   `email`           VARCHAR(100) DEFAULT NULL,
   `avatar`          VARCHAR(500) DEFAULT '',
   `status`          ENUM('active','banned') NOT NULL DEFAULT 'active',
+  `city`            VARCHAR(100) DEFAULT '',
   `last_login_at`   DATETIME     DEFAULT NULL,
   `created_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -60,6 +50,9 @@ CREATE TABLE `products` (
   `name_en`          VARCHAR(200)   DEFAULT '',
   `name_vi`          VARCHAR(200)   DEFAULT '',
   `name_th`          VARCHAR(200)   DEFAULT '',
+  `description`      TEXT,
+  `grade`            VARCHAR(50) DEFAULT '',
+  `min_order_qty`    INT NOT NULL DEFAULT 500,
   `description_zh`   TEXT,
   `description_en`   TEXT,
   `description_vi`   TEXT,
@@ -284,7 +277,7 @@ CREATE TABLE `chat_messages` (
 
 -- ============================================================
 -- 第二部分：插入测试数据（来自 seed.sql）
--- 密码均为 123456
+-- 本地演示密码为 password
 -- ============================================================
 
 -- 1. 用户数据
@@ -353,7 +346,7 @@ VALUES
  'Que dac san Phong Thanh Cang, ham luong tinh dau que cao.',
  'Ab xai Fang Cheng Gang, ncej qab siab.',
  'spice', 45.00, 'kg', 15000, '广西防城港',
- 'https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600', '0906.11', 'active'),
+ '', '0906.11', 'active'),
 
 ('p-special-001', 'u-farmer-003',
  '桂林罗汉果 干果', 'Guilin Monk Fruit Dried',
@@ -363,7 +356,7 @@ VALUES
  'Qua la han kho nguyen san Vinh Phuc Que Lam.',
  'Mak monk fruit Kuei Lin, natural zero-calorie.',
  'specialty', 120.00, 'kg', 8000, '广西桂林永福县',
- 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600', '0813.40', 'active'),
+ '', '0813.40', 'active'),
 
 ('p-tropical-001', 'u-farmer-004',
  '百色台农1号芒果', 'Baise Tainong No.1 Mango',
@@ -383,7 +376,7 @@ VALUES
  'Tra den Luc Bao Ngo Chau u 3 nam, sau len men.',
  'Tsa liu pao wu jou 3 years, post-fermented.',
  'tea', 180.00, 'kg', 5000, '广西梧州苍梧县六堡镇',
- 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600', '0902.40', 'active');
+ '', '0902.40', 'active');
 
 -- 3. 认证证书
 INSERT INTO `certifications` (id, product_id, farmer_id, cert_type, cert_no, issuer, issued_date, expiry_date, status) VALUES

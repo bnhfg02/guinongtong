@@ -91,7 +91,7 @@ const useLanguageStore = create(
        * @returns {object}
        */
       get currentLanguageConfig() {
-        const lang = get().language
+        const lang = get()?.language
         return SUPPORTED_LANGUAGES.find((l) => l.code === lang) || SUPPORTED_LANGUAGES[0]
       },
 
@@ -105,7 +105,7 @@ const useLanguageStore = create(
        */
       getLocalized: (obj, fieldPrefix, fallback = 'zh') => {
         if (!obj) return ''
-        const lang = get().language
+        const lang = get()?.language
         const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
         const key = `${fieldPrefix}${capitalize(lang)}`
@@ -125,7 +125,7 @@ const useLanguageStore = create(
           vi: 'Xin chào',
           th: 'สวัสดี',
         }
-        return greetings[get().language] || '您好'
+        return greetings[get()?.language] || '您好'
       },
 
       /**
@@ -133,7 +133,7 @@ const useLanguageStore = create(
        * @param {string} lang
        * @returns {boolean}
        */
-      isLanguage: (lang) => get().language === lang,
+      isLanguage: (lang) => get()?.language === lang,
     }),
     {
       name: 'guinongtong-language',

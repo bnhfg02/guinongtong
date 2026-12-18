@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email`           VARCHAR(100) DEFAULT NULL COMMENT '邮箱',
   `avatar`          VARCHAR(500) DEFAULT '' COMMENT '头像URL',
   `status`          ENUM('active','banned') NOT NULL DEFAULT 'active',
+  `city`            VARCHAR(100) DEFAULT '',
   `last_login_at`   DATETIME     DEFAULT NULL,
   `created_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -47,6 +48,9 @@ CREATE TABLE IF NOT EXISTS `products` (
   `name_vi`          VARCHAR(200)   DEFAULT '' COMMENT '越南语名称',
   `name_th`          VARCHAR(200)   DEFAULT '' COMMENT '泰语名称',
   -- 四语言描述
+  `description`      TEXT,
+  `grade`            VARCHAR(50) DEFAULT '',
+  `min_order_qty`    INT NOT NULL DEFAULT 500,
   `description_zh`   TEXT           COMMENT '中文描述',
   `description_en`   TEXT           COMMENT '英文描述',
   `description_vi`   TEXT           COMMENT '越南语描述',

@@ -1,3 +1,4 @@
+import useLanguageStore from '../store/useLanguageStore'
 import axios from 'axios'
 import useAuthStore from '../store/useAuthStore'
 
@@ -64,46 +65,9 @@ const getMockResponse = (url) => {
   return null
 }
 
-const getTokenFromStorage = () => {
-  // 优先从 Zustand store 获取最新状态（最准确）
-  try {
-    const token = useAuthStore.getState().token
-    if (token) {
-      return token
-    }
-  } catch (e) {
-    console.warn('[API] 从 Zustand 取 token 失败:', e)
-  }
-
-  // 如果 store 取不到，降级到 localStorage
-  try {
-    const stored = localStorage.getItem('guinongtong-auth')
-    if (stored) {
-      const parsed = JSON.parse(stored)
-      // 兼容 Zustand persist 的存储结构 (state.token)
-      return parsed.state?.token || parsed.token || null
-    }
-  } catch (e) {
-    console.warn('[API] Failed to get token from storage:', e)
-  }
-  return null
-}
-
 client.interceptors.request.use(config => {
-  const token = getTokenFromStorage()
-  let lang = 'zh'
-  try {
-    const langStore = localStorage.getItem('guinongtong-language')
-    lang = langStore ? JSON.parse(langStore).language : 'zh'
-  } catch {
-    lang = 'zh'
-  }
-
-  // 调试：看看能不能拿到 token
-  const authStoreRaw = localStorage.getItem('guinongtong-auth')
-  console.log('[API] 调试: localStorage 中的 auth 存储:', authStoreRaw)
-  console.log('[API] 调试: 取到的 token:', token ? token.substring(0, 30) + '...' : null)
-
+  const token = useAuthStore.getState().token
+  const lang = useLanguageStore.getState().language
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
     console.log('[API] ✅ 已添加 Authorization 头')
@@ -119,17 +83,6 @@ client.interceptors.request.use(config => {
   
   return config
 })
-
-const clearAuthStorage = () => {
-  try {
-    localStorage.removeItem('guinongtong-auth')
-    localStorage.removeItem('guinongtong-language')
-  } catch (e) {
-    console.warn('[API] Failed to clear auth storage:', e)
-  }
-  // 避免使用 window.location.href 强制跳转，让 React 路由处理
-  // window.location.href = '/login'
-}
 
 client.interceptors.response.use(
   res => {
@@ -153,7 +106,7 @@ client.interceptors.response.use(
 
     if (err.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true
-      // clearAuthStorage() // 演示模式下禁用，因为没有真实 token
+      useAuthStore.getState().logout()
       return Promise.reject(err.response?.data || err)
     }
 

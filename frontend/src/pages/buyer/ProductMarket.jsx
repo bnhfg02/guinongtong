@@ -46,7 +46,7 @@ const getValidCoverImage = (product) => {
     return null
   }
   
-  if (resolved.includes('/uploads/products/') && resolved.length > 30) {
+  if (resolved.startsWith('https://images.unsplash.com/') || resolved.includes('/uploads/products/')) {
     return resolved
   }
   
@@ -56,6 +56,7 @@ const getValidCoverImage = (product) => {
 // 默认占位图（根据品类显示不同图标）
 const getDefaultPlaceholder = (category) => {
   const icons = {
+    citrus: '🍊', tropical: '🥭', specialty: '🌿', spice: '🪵', tea: '🍵',
     '柑橘': '🍊', '芒果': '🥭', '八角': '⭐', '茶叶': '🍵',
     '罗汉果': '🌿', '六堡茶': '🍵', '沙田柚': '🍊', '沙田柚特级': '🍊',
   }
@@ -99,7 +100,7 @@ function ProductCard({ product, language = 'zh', onClick }) {
           })()}
           {/* Fallback 占位：无图片或图片加载失败时显示 */}
           <div
-            className="w-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100"
+            className="w-full flex items-center justify-center bg-linear-to-br from-emerald-50 to-amber-50"
             style={{ height: 180, display: getValidCoverImage(product) ? 'none' : 'flex' }}
           >
             <span className="text-5xl">{getDefaultPlaceholder(product.category)}</span>
@@ -126,7 +127,7 @@ function ProductCard({ product, language = 'zh', onClick }) {
           ¥{product.price || product.priceUnit}/kg
         </span>
         <span className="text-gray-400 text-xs">
-          起订 {(product.min_order_qty || product.minOrderQty || 100)?.toLocaleString()}kg
+          起订 {(product.min_order_qty || product.minOrderQty || 1)?.toLocaleString()}{product.unit || 'kg'}
         </span>
       </div>
       <div className="flex items-center gap-1 mt-2">
@@ -182,12 +183,14 @@ export default function ProductMarket() {
     fetchProducts()
   }, [language])
 
+  const labels = { citrus: '柑橘', tropical: '热带水果', spice: '香料', tea: '茶叶', specialty: '特产' }
+  const categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))]
+  const keyword = search.trim().toLowerCase()
   let filtered = allProducts
-  if (search) filtered = filtered.filter(p => {
-    const zh = p.name_zh || p.nameZh || ''
-    const en = p.name_en || p.nameEn || ''
-    return zh.includes(search) || en.toLowerCase().includes(search.toLowerCase())
-  })
+  if (keyword) filtered = filtered.filter(p =>
+    [p.name_zh, p.name_en, p.name_vi, p.name_th, p.nameZh, p.nameEn, p.nameVi, p.nameTh]
+      .some(name => name?.toLowerCase().includes(keyword))
+  )
   if (category !== 'all') filtered = filtered.filter(p => p.category === category)
   if (certOnly) filtered = filtered.filter(p => Array.isArray(p.certifications) && p.certifications.length > 0)
   if (sortBy === 'price_asc') filtered = [...filtered].sort((a, b) => (a.price || a.priceUnit || 0) - (b.price || b.priceUnit || 0))
@@ -225,9 +228,7 @@ export default function ProductMarket() {
             <Select value={category} onChange={setCategory} style={{ width: '100%' }} size="large"
               options={[
                 { value: 'all', label: '全部品类' },
-                { value: '水果', label: '🍊 水果' },
-                { value: '特产', label: '⭐ 特产' },
-                { value: '茶叶', label: '🍵 茶叶' },
+                ...categories.map(value => ({ value, label: labels[value] || value })),
               ]} />
           </Col>
           <Col span={5}>

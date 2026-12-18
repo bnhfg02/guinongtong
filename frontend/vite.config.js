@@ -17,12 +17,13 @@ export default defineConfig({
   
   server: {
     port: 5173,
-    host: true,
+    host: '127.0.0.1',
     open: false,
     cors: true,
     proxy: {
+      '/uploads': 'http://127.0.0.1:3001',
       '/api': {
-        target: 'http://localhost:3001',
+        target: 'http://127.0.0.1:3001',
         changeOrigin: true,
         secure: false,
         configure: (proxy, options) => {
@@ -30,7 +31,7 @@ export default defineConfig({
             console.log('proxy error', err);
           });
           proxy.on('proxyReq', (proxyReq, req, res) => {
-            console.log('Proxying:', req.method, req.url, '→ http://localhost:3001');
+            console.log('Proxying:', req.method, req.url, '→ http://127.0.0.1:3001');
           });
         },
       },
@@ -45,7 +46,7 @@ export default defineConfig({
     
     sourcemap: process.env.NODE_ENV === 'development' ? 'inline' : false,
     
-    minify: 'esbuild',
+    minify: 'oxc',
     
     rollupOptions: {
       output: {
@@ -101,13 +102,5 @@ export default defineConfig({
     preprocessorOptions: {},
     postcss: {},
     devSourcemap: true,
-  },
-  
-  esbuild: {
-    target: ['es2020', 'edge90', 'firefox88', 'chrome90', 'safari14'],
-    supported: {
-      'top-level-await': true,
-    },
-    legalComments: 'none',
   },
 })

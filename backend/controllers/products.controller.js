@@ -79,7 +79,7 @@ exports.getList = async (req, res, next) => {
       `SELECT
          p.id, p.${nameField} AS name, p.${descField} AS description,
          p.name_zh, p.name_en, p.name_vi, p.name_th,
-         p.category, p.price, p.unit, p.stock, p.origin,
+         p.category, p.price, p.unit, p.stock, p.min_order_qty, p.grade, p.view_count, p.origin,
          p.cover_image, p.images, p.hs_code, p.status,
          p.certifications,
          p.farmer_id, u.nickname AS farmer_name, u.country AS farmer_country,
@@ -160,9 +160,8 @@ exports.getDetail = async (req, res, next) => {
  */
 exports.create = async (req, res, next) => {
   try {
-    console.log('[Products] 收到创建产品请求')
-    console.log('[Products] Request body:', JSON.stringify(req.body, null, 2))
-    
+    if (req.user.role !== 'farmer') return error(res, '仅农户可发布商品', 403);
+
     const {
       name_zh, name_en, name_vi, name_th,
       description_zh, description_en, description_vi, description_th,
@@ -223,7 +222,7 @@ exports.create = async (req, res, next) => {
     
     // 验证最小起订量（必须大于0的整数）
     console.log('[Products] 验证最小起订量 - 原始值:', minOrderQty)
-    const minOrderQtyNum = parseInt(minOrderQty);
+    const minOrderQtyNum = Number(minOrderQty);
     console.log('[Products] 最小起订量转换结果:', minOrderQtyNum)
     
     if (!minOrderQtyNum || isNaN(minOrderQtyNum)) {

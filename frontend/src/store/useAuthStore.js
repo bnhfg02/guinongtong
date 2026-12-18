@@ -8,7 +8,7 @@ import { persist } from 'zustand/middleware'
 
 const useAuthStore = create(
   persist(
-    (set, get) => ({
+    (set) => ({
       // ── 状态 ────────────────────────────────────────────────
       /** 当前登录用户信息 */
       user: null,
@@ -102,35 +102,6 @@ const useAuthStore = create(
         const creds = demoCredentials[role] || demoCredentials.farmer
         set({ isLoading: true, loginError: null })
 
-        // fallback 用户数据
-        const fallbackUsers = {
-          farmer:  { id: 'u-farmer-001', nickname: '武鸣沃柑农 李大勇', role: 'farmer', language: 'zh', farmName: '武鸣沃柑农场' },
-          farmer2: { id: 'u-farmer-002', nickname: '玉林八角农 王金山', role: 'farmer', language: 'zh', farmName: '玉林八角农场' },
-          farmer3: { id: 'u-farmer-003', nickname: '桂林罗汉果农 张小明', role: 'farmer', language: 'zh', farmName: '桂林罗汉果农场' },
-          buyer:   { id: 'u-buyer-001',  nickname: 'Nguyễn Văn An', role: 'buyer',  language: 'vi', country: '越南', companyName: 'Saigon Fresh Import Co., Ltd.' },
-          buyer2:  { id: 'u-buyer-002',  nickname: 'Somchai Thongsuk', role: 'buyer', language: 'th', country: '泰国', companyName: 'Bangkok Spice Trading Co.' },
-          buyer3:  { id: 'u-buyer-003',  nickname: 'Ahmad bin Hassan', role: 'buyer', language: 'en', country: '马来西亚', companyName: 'KL Organic Foods Sdn Bhd' },
-          buyer4:  { id: 'u-buyer-004',  nickname: '陈大明', role: 'buyer', language: 'zh', country: '印度尼西亚', companyName: 'Jakarta Fruit Import' },
-          buyer5:  { id: 'u-buyer-005',  nickname: '林志伟', role: 'buyer', language: 'zh', country: '新加坡', companyName: 'Singapore Green Foods' },
-          admin:   { id: 'u-admin-001',  nickname: '系统管理员',     role: 'admin',  language: 'zh' },
-        }
-
-        // ✅ 生成一个演示用的测试 JWT Token（用于兼容后端验证）
-        const generateDemoToken = (userData) => {
-          const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
-          const payload = btoa(JSON.stringify({
-            id: userData.id,
-            username: userData.nickname,
-            role: userData.role,
-            language: userData.language,
-            country: userData.country || 'CN',
-            iat: Math.floor(Date.now() / 1000),
-            exp: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60
-          }))
-          const signature = 'demo_signature_not_for_production'
-          return `${header}.${payload}.${signature}`
-        }
-
         try {
           const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:3001'
           
@@ -172,51 +143,12 @@ const useAuthStore = create(
               loginError: null,
             })
           } else {
-            console.warn('[Auth] Login API returned error, using offline demo mode:', json.message)
-            const fallbackUser = fallbackUsers[role] || fallbackUsers.farmer
-            set({
-              user: fallbackUser,
-              token: generateDemoToken(fallbackUser),
-              refreshToken: null,
-              isLoggedIn: true,
-              isLoading: false,
-              loginError: null,
-            })
+            throw new Error('演示账号登录失败')
           }
         } catch (err) {
-          console.warn('[Auth] Network error during demo login, using offline mode:', err.message)
-          const fallbackUser = fallbackUsers[role] || fallbackUsers.farmer
-          set({
-            user: fallbackUser,
-            token: generateDemoToken(fallbackUser),
-            refreshToken: null,
-            isLoggedIn: true,
-            isLoading: false,
-            loginError: null,
-          })
+          set({ isLoading: false, loginError: err.message })
+          throw err
         }
-      },
-
-      // ── 计算属性（Getters）───────────────────────────────────────────────
-      /** 是否是农民角色 */
-      get isFarmer() {
-        return get().user?.role === 'farmer'
-      },
-
-      /** 是否是采购商角色 */
-      get isBuyer() {
-        return get().user?.role === 'buyer'
-      },
-
-      /** 是否是管理员角色 */
-      get isAdmin() {
-        return get().user?.role === 'admin'
-      },
-
-      /** 获取 Authorization 请求头 */
-      get authHeader() {
-        const token = get().token
-        return token ? { Authorization: `Bearer ${token}` } : {}
       },
     }),
     {

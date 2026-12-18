@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { Card, Tag, Button, Badge, Row, Col, Spin, message } from 'antd'
+import { Card, Tag, Button, Row, Col, Spin } from 'antd'
 import { useParams, useNavigate } from 'react-router-dom'
-import { CheckCircleOutlined } from '@ant-design/icons'
 import client from '@/api/client'
 
 const stageInfo = {
@@ -38,34 +37,19 @@ export default function TraceVerify() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const fetchTrace = async () => {
-      if (!productId) return
-      setLoading(true)
-      try {
-        // Try the logistics trace endpoint first, fallback to products trace
-        const res = await client.get(`/api/logistics/trace/${productId}`)
-        const data = res?.data || res
-        setTraceData(data)
-      } catch (err) {
-        try {
-          // Fallback: try products trace endpoint
-          const res = await client.get(`/api/products/${productId}/trace`)
-          const data = res?.data || res
-          // Normalize structure
-          setTraceData({
-            product: data.product,
-            farmer: null,
-            traces: data.traces || [],
-          })
-        } catch (err2) {
-          console.warn('[TraceVerify] API error:', err2)
-          // 预览模式下静默处理
-        } finally {
-          setLoading(false)
-        }
-      }
-      fetchTrace()
-    }
+    let current = true
+    setLoading(true)
+    setTraceData(null)
+    setActiveStage(null)
+    client.get(`/api/logistics/trace/${encodeURIComponent(productId)}`)
+      .then(({ data }) => {
+        if (current) setTraceData(data)
+      })
+      .catch(err => console.warn('[TraceVerify]', err.message))
+      .finally(() => {
+        if (current) setLoading(false)
+      })
+    return () => { current = false }
   }, [productId])
 
   if (loading) {
@@ -91,16 +75,11 @@ export default function TraceVerify() {
   const farmer = traceData.farmer || {}
   const traces = traceData.traces || []
 
-  // Generate a deterministic blockchain hash from productId
-  const blockchainHash = `0x${Array.from(String(productId))
-    .map(c => c.charCodeAt(0).toString(16)).join('').slice(0, 64).padEnd(64, '0')}`
-
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
         <Button onClick={() => navigate(-1)}>← 返回</Button>
-        <h2 className="text-2xl font-bold text-gray-700 m-0">🔍 全链路溯源验证</h2>
-        <Tag color="green" icon={<CheckCircleOutlined />}>区块链存证</Tag>
+        <h2 className="text-2xl font-bold text-gray-700 m-0">🔍 商品溯源</h2>
       </div>
 
       {/* 产品概览 */}
@@ -120,17 +99,12 @@ export default function TraceVerify() {
             <div className="text-gray-500">
               {farmer.nickname || '广西农场'} · {product.origin || '广西'}
             </div>
-            <div className="flex gap-2 mt-2">
-              <Tag color="green">绿色食品</Tag>
-              <Tag color="blue">GAP认证</Tag>
-            </div>
           </Col>
           <Col span={8} className="text-right">
-            <div className="text-xs text-gray-400 mb-1">区块链存证哈希</div>
+            <div className="text-xs text-gray-400 mb-1">商品编号</div>
             <div className="text-xs font-mono text-gray-600 bg-gray-100 rounded px-2 py-1 break-all">
-              {blockchainHash.slice(0, 32)}...
+              {productId}
             </div>
-            <Badge status="success" text="已验证" className="mt-2" />
           </Col>
         </Row>
       </Card>
@@ -138,7 +112,7 @@ export default function TraceVerify() {
       {/* 溯源统计 */}
       <div className="flex gap-3 mb-4">
         <Tag color="green" className="text-sm px-3 py-1">
-          ✅ 已完成 {traces.length}/{traceData.totalStages || 7} 个阶段
+          共 {traces.length} 条记录
         </Tag>
         <Tag color="blue" className="text-sm px-3 py-1">
           📍 {traces.length > 0 ? traces[traces.length - 1].location : '—'}
@@ -178,7 +152,7 @@ export default function TraceVerify() {
 
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <Tag color="green">{info.label}</Tag>
+                    <Tag color="green">{index + 1}</Tag>
                     <span className="font-bold text-gray-700">
                       {trace.title || info.label}
                     </span>
@@ -202,9 +176,6 @@ export default function TraceVerify() {
                           <span className="text-gray-400">{k}：</span>{v}
                         </div>
                       ))}
-                      <div className="col-span-2 text-xs text-gray-400 font-mono bg-gray-100 rounded p-2">
-                        🔗 区块链哈希：{blockchainHash.slice(0, 40)}...
-                      </div>
                     </div>
                   )}
                 </div>

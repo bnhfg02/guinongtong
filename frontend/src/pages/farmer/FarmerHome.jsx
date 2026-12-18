@@ -128,10 +128,12 @@ export default function FarmerHome() {
             <Col span={6} key={i}>
               <div
                 onClick={() => navigate(btn.path)}
-                className={`cursor-pointer rounded-2xl p-6 text-white text-center hover:scale-105 transition-all duration-200 hover:shadow-xl bg-gradient-to-br ${btn.bg} relative`}
+                className={`h-full cursor-pointer rounded-2xl p-6 text-white text-center hover:scale-105 transition-all duration-200 hover:shadow-xl bg-gradient-to-br ${btn.bg} relative`}
               >
                 {btn.badge && (
-                  <Badge count={btn.badge} className="absolute top-3 right-3" />
+                  <span className="absolute top-3 right-3 leading-none">
+                    <Badge count={btn.badge} />
+                  </span>
                 )}
                 <div className="text-5xl mb-3">{btn.icon}</div>
                 <div className="text-xl font-bold mb-1">{btn.label}</div>
